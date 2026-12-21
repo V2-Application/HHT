@@ -28,3 +28,13 @@ logs/
 Thumbs.db
 .idea/
 .vscode/
+
+# SQLite databases (runtime data, never commit)
+backend/hht.db
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+
+# Python tooling
+.pytest_cache/

@@ -2,6 +2,7 @@ package com.hht.mgmt.api
 
 import android.content.Context
 import com.hht.mgmt.BuildConfig
+import com.hht.mgmt.util.SessionEvents
 import com.hht.mgmt.util.SessionManager
 import okhttp3.Interceptor
 import okhttp3.OkHttpClient
@@ -12,21 +13,32 @@ import java.util.concurrent.TimeUnit
 
 object RetrofitClient {
 
-    private var retrofit: Retrofit? = null
+    private const val LOGIN_PATH = "api/auth/login"
+
+    @Volatile private var retrofit: Retrofit? = null
 
     fun getInstance(context: Context): HhtApiService {
         if (retrofit == null) {
-            val session = SessionManager(context)
+            val session = SessionManager(context.applicationContext)
 
-            // Auth interceptor — attaches JWT to every request
+            // Auth interceptor — attaches JWT to every request and handles session expiry:
+            // a 401 from any endpoint other than login means the token expired / is invalid,
+            // so the stored session is cleared and the UI is told to return to the login screen.
             val authInterceptor = Interceptor { chain ->
+                val original = chain.request()
                 val token = session.getToken()
                 val req = if (token != null) {
-                    chain.request().newBuilder()
-                        .addHeader("Authorization", "Bearer $token")
+                    original.newBuilder()
+                        .header("Authorization", "Bearer $token")
                         .build()
-                } else chain.request()
-                chain.proceed(req)
+                } else original
+                val response = chain.proceed(req)
+                val isLogin = original.url.encodedPath.endsWith(LOGIN_PATH)
+                if (response.code == 401 && !isLogin) {
+                    session.clearSession()
+                    SessionEvents.notifyExpired()
+                }
+                response
             }
 
             val logging = HttpLoggingInterceptor().apply {

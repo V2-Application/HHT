@@ -1,0 +1,28 @@
+#!/bin/sh
+#
+# Minimal Gradle wrapper launcher (POSIX sh).
+# Requires gradle/wrapper/gradle-wrapper.jar, which is NOT in this repo:
+# open the project in Android Studio (or run `gradle wrapper --gradle-version 8.7`
+# with a local Gradle) to generate it. Android Studio itself only needs
+# gradle/wrapper/gradle-wrapper.properties to sync.
+#
+APP_HOME=$(cd "$(dirname "$0")" && pwd -P) || exit
+CLASSPATH="$APP_HOME/gradle/wrapper/gradle-wrapper.jar"
+
+if [ ! -f "$CLASSPATH" ]; then
+    echo "ERROR: $CLASSPATH not found. Generate it with Android Studio or 'gradle wrapper --gradle-version 8.7'." >&2
+    exit 1
+fi
+
+if [ -n "$JAVA_HOME" ]; then
+    JAVACMD="$JAVA_HOME/bin/java"
+else
+    JAVACMD=java
+fi
+if ! command -v "$JAVACMD" >/dev/null 2>&1; then
+    echo "ERROR: Java not found. Set JAVA_HOME to a JDK 17 installation." >&2
+    exit 1
+fi
+
+exec "$JAVACMD" $JAVA_OPTS $GRADLE_OPTS "-Dorg.gradle.appname=gradlew" \
+    -classpath "$CLASSPATH" org.gradle.wrapper.GradleWrapperMain "$@"

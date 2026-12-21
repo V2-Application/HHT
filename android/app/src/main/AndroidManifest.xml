@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.hht.mgmt">
+    xmlns:tools="http://schemas.android.com/tools">
 
     <!-- Network permissions -->
     <uses-permission android:name="android.permission.INTERNET"/>
@@ -36,14 +36,16 @@
             </intent-filter>
         </activity>
 
-        <!-- ZXing barcode scanner activity -->
+        <!-- ZXing barcode scanner activity: force portrait (library declares sensorLandscape) -->
         <activity
             android:name="com.journeyapps.barcodescanner.CaptureActivity"
             android:screenOrientation="portrait"
-            android:name=".HhtApplication"
-        android:theme="@style/Theme.HHTMgt"
-            tools:replace="screenOrientation"
-            xmlns:tools="http://schemas.android.com/tools"/>
+            tools:replace="screenOrientation"/>
+
+        <!-- Google downloadable fonts (res/font/*.xml) fetched ahead of first use -->
+        <meta-data
+            android:name="preloaded_fonts"
+            android:resource="@array/preloaded_fonts"/>
 
     </application>
 

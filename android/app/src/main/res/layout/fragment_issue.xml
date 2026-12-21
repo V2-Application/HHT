@@ -81,5 +81,5 @@
         android:layout_gravity="center" android:visibility="gone" android:indeterminateTint="@color/accent_cyan"/>
     <Button android:id="@+id/btnConfirmIssue"
         android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:text="@string/btn_confirm_issue" style="@style/Btn.Primary" android:margin="14dp"/>
+        android:text="@string/btn_confirm_issue" style="@style/Btn.Primary" android:layout_margin="14dp"/>
 </LinearLayout>

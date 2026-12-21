@@ -73,8 +73,12 @@ class AllocationViewModel(app: Application) : BaseViewModel(app) {
     private val _availableDevices = MutableLiveData<List<Device>>()
     val availableDevices: LiveData<List<Device>> = _availableDevices
 
-    private val _allocResult = MutableLiveData<Result<AllocationResult>>()
-    val allocResult: LiveData<Result<AllocationResult>> = _allocResult
+    // Nullable "one-shot" result: the fragment calls allocResultHandled() after acting on it,
+    // so returning to this screen does not replay the old result (re-navigation loop).
+    private val _allocResult = MutableLiveData<Result<AllocationResult>?>()
+    val allocResult: LiveData<Result<AllocationResult>?> = _allocResult
+
+    fun allocResultHandled() { _allocResult.value = null }
 
     fun loadSections() = viewModelScope.launch {
         val r = repo.getSections()
@@ -104,8 +108,10 @@ class TlReturnViewModel(app: Application) : BaseViewModel(app) {
     private val _deviceInfo   = MutableLiveData<Result<Device>>()
     val deviceInfo: LiveData<Result<Device>> = _deviceInfo
 
-    private val _returnResult = MutableLiveData<Result<TlReturnResult>>()
-    val returnResult: LiveData<Result<TlReturnResult>> = _returnResult
+    private val _returnResult = MutableLiveData<Result<TlReturnResult>?>()
+    val returnResult: LiveData<Result<TlReturnResult>?> = _returnResult
+
+    fun returnResultHandled() { _returnResult.value = null }
 
     private val _overview = MutableLiveData<Result<List<TlReturnOverview>>>()
     val overview: LiveData<Result<List<TlReturnOverview>>> = _overview
@@ -170,8 +176,12 @@ class IssueViewModel(app: Application) : BaseViewModel(app) {
     private val _scannedDevice = MutableLiveData<Result<Device>?>()
     val scannedDevice: LiveData<Result<Device>?> = _scannedDevice
 
-    private val _issueResult = MutableLiveData<Result<IssueResult>>()
-    val issueResult: LiveData<Result<IssueResult>> = _issueResult
+    // Success → navigate to confirm screen; Queued → "saved offline" (no doc number yet);
+    // Error → server/network message. Reset via issueResultHandled() once consumed.
+    private val _issueResult = MutableLiveData<Result<IssueResult>?>()
+    val issueResult: LiveData<Result<IssueResult>?> = _issueResult
+
+    fun issueResultHandled() { _issueResult.value = null }
 
     val sectionId get() = session.getSectionId()
 
@@ -211,8 +221,13 @@ class ReturnViewModel(app: Application) : BaseViewModel(app) {
     private val _txInfo = MutableLiveData<Transaction?>()
     val txInfo: LiveData<Transaction?> = _txInfo
 
-    private val _returnResult = MutableLiveData<Result<ReturnResult>>()
-    val returnResult: LiveData<Result<ReturnResult>> = _returnResult
+    // Success / Queued (saved offline) / Error; reset via returnResultHandled() once consumed.
+    private val _returnResult = MutableLiveData<Result<ReturnResult>?>()
+    val returnResult: LiveData<Result<ReturnResult>?> = _returnResult
+
+    fun returnResultHandled() { _returnResult.value = null }
+
+    fun clearTxInfo() { _txInfo.value = null }
 
     fun lookupDevice(deviceNo: String) = viewModelScope.launch {
         val txList = repo.getTransactions(status = "ISSUED")

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Downloadable font (Google Fonts provider). Bold text uses textStyle="bold" and is synthesised. -->
+<font-family xmlns:app="http://schemas.android.com/apk/res-auto"
+    app:fontProviderAuthority="com.google.android.gms.fonts"
+    app:fontProviderPackage="com.google.android.gms"
+    app:fontProviderQuery="DM Sans"
+    app:fontProviderCerts="@array/com_google_android_gms_fonts_certs">
+</font-family>

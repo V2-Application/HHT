@@ -2,15 +2,26 @@ package com.hht.mgmt.repository
 
 import android.content.Context
 import com.google.gson.Gson
+import com.google.gson.JsonParser
 import com.hht.mgmt.api.RetrofitClient
 import com.hht.mgmt.db.HhtDatabase
 import com.hht.mgmt.model.*
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import retrofit2.Response
+import java.io.IOException
+import java.net.ConnectException
+import java.net.SocketTimeoutException
+import java.net.UnknownHostException
 
 sealed class Result<out T> {
     data class Success<T>(val data: T) : Result<T>()
     data class Error(val message: String, val code: Int = 0) : Result<Nothing>()
+    /** The server could not be reached; the operation was stored in the offline queue. */
+    data class Queued(val message: String) : Result<Nothing>()
     object Loading : Result<Nothing>()
 }
 
@@ -54,30 +65,18 @@ class HhtRepository(private val context: Context) {
         safeCall { api.getAllocationDevices(allocationId) }
 
     // ── Issue HHT ────────────────────────────────────────────────────────
-    suspend fun issueHht(req: IssueRequest): Result<IssueResult> {
-        return try {
-            safeCall { api.issueHht(req) }
-        } catch (e: Exception) {
-            // offline: queue for later sync
-            queue.insert(OfflineOp(type = "ISSUE", payload = gson.toJson(req)))
-            Result.Success(
-                IssueResult(
-                    docNo = "OFFLINE-QUEUED", transactionId = "OFFLINE",
-                    deviceNo = "", employeeName = "", empCode = "",
-                    issueTime = System.currentTimeMillis().toString(), shift = req.shift
-                )
-            )
-        }
-    }
+    // Network failure (server unreachable / timeout) → queued offline and Result.Queued.
+    // Server answered with an error (e.g. "already issued") → Result.Error, nothing queued.
+    suspend fun issueHht(req: IssueRequest): Result<IssueResult> =
+        safeCall(onNetworkFailure = { queueOffline("ISSUE", req) }) { api.issueHht(req) }
 
     // ── Return HHT ───────────────────────────────────────────────────────
-    suspend fun returnHht(req: ReturnRequest): Result<ReturnResult> {
-        return try {
-            safeCall { api.returnHht(req) }
-        } catch (e: Exception) {
-            queue.insert(OfflineOp(type = "RETURN", payload = gson.toJson(req)))
-            Result.Error("Queued for sync when online")
-        }
+    suspend fun returnHht(req: ReturnRequest): Result<ReturnResult> =
+        safeCall(onNetworkFailure = { queueOffline("RETURN", req) }) { api.returnHht(req) }
+
+    private suspend fun queueOffline(type: String, payload: Any): Result.Queued {
+        queue.insert(OfflineOp(type = type, payload = gson.toJson(payload)))
+        return Result.Queued(OFFLINE_QUEUED_MESSAGE)
     }
 
     // ── TL Returns ───────────────────────────────────────────────────────
@@ -114,28 +113,68 @@ class HhtRepository(private val context: Context) {
         safeCall { api.generateAlerts() }
 
     // ── Offline Sync ─────────────────────────────────────────────────────
-    suspend fun syncOfflineQueue(): Int {
-        val pending = queue.getPendingSync()
-        var synced  = 0
-        for (op in pending) {
-            try {
-                val ok = when (op.type) {
-                    "ISSUE"  -> { val r = gson.fromJson(op.payload, IssueRequest::class.java);  api.issueHht(r).isSuccessful }
-                    "RETURN" -> { val r = gson.fromJson(op.payload, ReturnRequest::class.java); api.returnHht(r).isSuccessful }
-                    "TL_RETURN" -> { val r = gson.fromJson(op.payload, TlReturnRequest::class.java); api.tlReturn(r).isSuccessful }
-                    else -> false
+    /**
+     * Replays queued ops in order. Returns the number synced.
+     *  - 2xx + success=true        → marked synced
+     *  - 2xx + success=false / 4xx → business rejection, marked failed (never retried)
+     *  - 401                       → session expired; stop, retry after the next login
+     *  - 5xx                       → left pending, retried next time
+     *  - IOException (offline)     → stop, retried when connectivity returns
+     */
+    suspend fun syncOfflineQueue(): Int = syncMutex.withLock {
+        withContext(Dispatchers.IO) {
+            var synced = 0
+            for (op in queue.getPendingSync()) {
+                val response: Response<*> = try {
+                    when (op.type) {
+                        "ISSUE"     -> api.issueHht(gson.fromJson(op.payload, IssueRequest::class.java))
+                        "RETURN"    -> api.returnHht(gson.fromJson(op.payload, ReturnRequest::class.java))
+                        "TL_RETURN" -> api.tlReturn(gson.fromJson(op.payload, TlReturnRequest::class.java))
+                        else -> {
+                            queue.markFailed(op.id, "Unknown offline op type ${op.type}")
+                            continue
+                        }
+                    }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: IOException) {
+                    break                       // still offline — keep everything pending
+                } catch (e: Exception) {
+                    // Corrupt payload / unparsable response: retrying will not help
+                    queue.markFailed(op.id, e.message ?: e.javaClass.simpleName)
+                    continue
                 }
-                if (ok) { queue.markSynced(op.id); synced++ }
-            } catch (_: Exception) { }
+
+                val code = response.code()
+                val body = response.body() as? ApiResponse<*>
+                when {
+                    response.isSuccessful && body?.success == true -> {
+                        queue.markSynced(op.id); synced++
+                    }
+                    response.isSuccessful ->
+                        queue.markFailed(op.id, body?.message ?: "Rejected by server")
+                    code == 401 -> break        // token expired; sync again after re-login
+                    code in 400..499 ->
+                        queue.markFailed(op.id, errorMessage(response))
+                    else -> { /* 5xx: transient, leave pending */ }
+                }
+            }
+            synced
         }
-        return synced
     }
 
     fun getPendingCount() = queue.pendingCount()
 
     // ── Helper ───────────────────────────────────────────────────────────
+    /**
+     * Executes a Retrofit call and maps it to [Result].
+     * Network failures (IOException: ConnectException, SocketTimeoutException,
+     * UnknownHostException, …) go to [onNetworkFailure] (default: Result.Error), so callers can queue
+     * the request offline; server errors always become [Result.Error] with the server message.
+     */
     private suspend fun <T> safeCall(
-        call: suspend () -> retrofit2.Response<ApiResponse<T>>
+        onNetworkFailure: suspend (IOException) -> Result<T> = { e -> Result.Error(networkMessage(e)) },
+        call: suspend () -> Response<ApiResponse<T>>
     ): Result<T> = withContext(Dispatchers.IO) {
         try {
             val response = call()
@@ -145,15 +184,42 @@ class HhtRepository(private val context: Context) {
                     Result.Success(body.data)
                 else
                     Result.Error(body?.message ?: "Unknown error", response.code())
+            } else if (response.code() == 401) {
+                // RetrofitClient's interceptor has already cleared the session (non-login calls)
+                Result.Error(errorMessage(response, "Session expired – please log in again"), 401)
             } else {
-                Result.Error("Server error ${response.code()}", response.code())
+                Result.Error(errorMessage(response), response.code())
             }
-        } catch (e: java.net.ConnectException) {
-            Result.Error("No connection to server")
-        } catch (e: java.net.SocketTimeoutException) {
-            Result.Error("Request timed out")
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: IOException) {
+            onNetworkFailure(e)
         } catch (e: Exception) {
             Result.Error(e.message ?: "Unexpected error")
         }
+    }
+
+    private fun networkMessage(e: IOException): String = when (e) {
+        is ConnectException       -> "No connection to server"
+        is SocketTimeoutException -> "Request timed out"
+        is UnknownHostException   -> "Server not reachable"
+        else                      -> e.message ?: "Network error"
+    }
+
+    /** Reads {"success":false,"message":...} from an error body, falling back to a generic text. */
+    private fun errorMessage(response: Response<*>, fallback: String? = null): String {
+        val msg = try {
+            response.errorBody()?.string()?.let { raw ->
+                val obj = JsonParser.parseString(raw).asJsonObject
+                val m = obj.get("message") ?: obj.get("msg")
+                if (m != null && !m.isJsonNull) m.asString else null
+            }
+        } catch (ignored: Exception) { null }
+        return msg?.takeIf { it.isNotBlank() } ?: fallback ?: "Server error ${response.code()}"
+    }
+
+    companion object {
+        const val OFFLINE_QUEUED_MESSAGE = "Saved offline – will sync when connected"
+        private val syncMutex = Mutex()
     }
 }

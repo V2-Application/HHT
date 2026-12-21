@@ -119,6 +119,6 @@
         android:layout_width="match_parent" android:layout_height="wrap_content"
         android:text="@string/btn_confirm_alloc"
         style="@style/Btn.Primary.Purple"
-        android:margin="14dp"/>
+        android:layout_margin="14dp"/>
 
 </LinearLayout>

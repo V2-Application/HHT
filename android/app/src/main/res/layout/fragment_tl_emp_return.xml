@@ -91,5 +91,5 @@
         android:visibility="gone" android:indeterminateTint="@color/accent_green"/>
     <Button android:id="@+id/btnConfirmReturn"
         android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:text="@string/btn_confirm_return" style="@style/Btn.Primary.Green" android:margin="14dp"/>
+        android:text="@string/btn_confirm_return" style="@style/Btn.Primary.Green" android:layout_margin="14dp"/>
 </LinearLayout>

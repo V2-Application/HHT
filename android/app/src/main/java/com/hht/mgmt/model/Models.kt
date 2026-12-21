@@ -1,5 +1,7 @@
 package com.hht.mgmt.model
 
+import androidx.room.Entity
+import androidx.room.PrimaryKey
 import com.google.gson.annotations.SerializedName
 
 // ── Auth ─────────────────────────────────────────────────────────────────────
@@ -43,7 +45,8 @@ data class Device(
     val id: String,
     @SerializedName("device_no") val deviceNo: String,
     val barcode: String,
-    val status: String    // AVAILABLE | ISSUED | REPAIR | FAULTY | LOST
+    val status: String,   // AVAILABLE | ISSUED (out of store) | REPAIR | FAULTY | LOST
+    val location: String? = null  // STORE | TL_POOL | WITH_EMPLOYEE (computed by backend)
 )
 
 // ── Allocation ────────────────────────────────────────────────────────────────
@@ -200,14 +203,15 @@ data class AlertSummary(
 )
 
 // ── Offline Queue (Room entity) ───────────────────────────────────────────────
-import androidx.room.Entity
-import androidx.room.PrimaryKey
-
 @Entity(tableName = "offline_queue")
 data class OfflineOp(
     @PrimaryKey(autoGenerate = true) val id: Int = 0,
     val type: String,          // ISSUE | RETURN | TL_RETURN | ALLOCATION
     val payload: String,       // JSON string
     val createdAt: Long = System.currentTimeMillis(),
-    val synced: Boolean = false
+    val synced: Boolean = false,
+    /** true when the server rejected the op with a 4xx (e.g. "already issued"); never retried. */
+    val failed: Boolean = false,
+    /** Server / client message explaining why the op failed permanently. */
+    val error: String? = null
 )

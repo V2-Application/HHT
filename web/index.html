@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HHT Control Centre - DC IT Infra</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237C3AED'/%3E%3Crect x='10' y='6' width='12' height='20' rx='2' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/admin/css/app.css">
+<script type="module" src="/admin/js/app.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ── LOGIN ─────────────────────────────────────────────── -->
+<section id="login-view" class="login-view" hidden>
+  <form id="login-form" class="login-card" novalidate>
+    <div class="login-logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 3v10h10V5H7zm5 12.5a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5z"/></svg>
+    </div>
+    <span class="role-tag role-infra">DC IT Infra Manager</span>
+    <h1 class="login-title">HHT Control Centre</h1>
+    <p class="login-sub">Handheld scanner fleet - allocation, tracking &amp; returns</p>
+
+    <label class="fld">
+      <span class="fld-lbl">Username</span>
+      <input id="login-user" name="username" autocomplete="username" required autofocus>
+    </label>
+    <label class="fld">
+      <span class="fld-lbl">Password</span>
+      <input id="login-pass" name="password" type="password" autocomplete="current-password" required>
+    </label>
+    <div id="login-error" class="form-error" role="alert" hidden></div>
+    <button class="btn btn-primary btn-block" type="submit" id="login-btn">Sign in</button>
+    <p class="login-foot">Team leads: please use the HHT Android app.</p>
+  </form>
+</section>
+
+<!-- ── APP SHELL ─────────────────────────────────────────── -->
+<div id="app-view" class="shell" hidden>
+  <aside class="sidebar" aria-label="Primary">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 3v10h10V5H7zm5 12.5a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5z"/></svg>
+      </div>
+      <div>
+        <div class="brand-name">HHT CONTROL</div>
+        <div class="brand-sub">DC IT Infra</div>
+      </div>
+    </div>
+    <nav id="nav" class="nav">
+      <a href="#/overview" data-route="overview"><span class="nav-ic" aria-hidden="true">&#9636;</span><span>Overview</span></a>
+      <a href="#/devices" data-route="devices"><span class="nav-ic" aria-hidden="true">&#9783;</span><span>Devices</span></a>
+      <a href="#/transactions" data-route="transactions"><span class="nav-ic" aria-hidden="true">&#8644;</span><span>Transactions</span></a>
+      <a href="#/allocations" data-route="allocations"><span class="nav-ic" aria-hidden="true">&#10148;</span><span>Allocations</span></a>
+      <a href="#/alerts" data-route="alerts"><span class="nav-ic" aria-hidden="true">&#9888;</span><span>Alerts</span><span id="nav-alert-count" class="nav-count" hidden></span></a>
+      <a href="#/master" data-route="master"><span class="nav-ic" aria-hidden="true">&#9881;</span><span>Master data</span></a>
+      <a href="#/reports" data-route="reports"><span class="nav-ic" aria-hidden="true">&#8681;</span><span>Reports</span></a>
+    </nav>
+  </aside>
+
+  <div class="main-col">
+    <header class="topbar">
+      <h1 id="page-title" class="topbar-title">Overview</h1>
+      <div class="topbar-right">
+        <span id="conn-status" class="conn" title="API connection">&#9679; Online</span>
+        <span class="topbar-user">Signed in as <strong id="user-name">-</strong></span>
+        <button id="logout-btn" class="btn btn-ghost btn-sm" type="button">Sign out</button>
+      </div>
+    </header>
+    <main id="main" class="page" tabindex="-1"></main>
+  </div>
+</div>
+
+<!-- Drawer, modal and toast hosts -->
+<div id="drawer-host"></div>
+<div id="modal-host"></div>
+<div id="toast-host" class="toast-host" role="status" aria-live="polite"></div>
+<noscript><p style="padding:2rem;color:#fff">This dashboard needs JavaScript enabled.</p></noscript>
+</body>
+</html>

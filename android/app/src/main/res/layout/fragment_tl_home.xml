@@ -25,7 +25,7 @@
                         android:text="Good morning," android:textSize="11sp" android:textColor="@color/text_secondary"/>
                     <TextView android:id="@+id/tvUserName" android:layout_width="wrap_content" android:layout_height="wrap_content"
                         android:text="Rajesh Kumar" android:textSize="17sp" android:textStyle="bold" android:textColor="@color/text_primary"/>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    <TextView android:id="@+id/tvSectionShift" android:layout_width="wrap_content" android:layout_height="wrap_content"
                         android:text="TEAM LEAD · MSA SECTION" style="@style/Text.Label" android:layout_marginTop="2dp"/>
                 </LinearLayout>
                 <!-- Allocation preview -->
