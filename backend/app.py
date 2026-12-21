@@ -63,7 +63,7 @@ from dotenv import load_dotenv
 
 load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env"))
 
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, send_from_directory
 from flask_cors import CORS
 from flask_jwt_extended import (
     JWTManager, create_access_token, jwt_required,
@@ -522,6 +522,60 @@ def receive_from_tl(db, actor, body):
         "allocation_id": alloc_id, "allocation_closed": closed, "shift": shift,
     }, "Return recorded"
 
+
+# ─────────────────────────────────────────────────────────────────────────────
+# STATUS PAGE · HEALTH · SCREEN MOCKUP (public, no login)
+# ─────────────────────────────────────────────────────────────────────────────
+FRONTEND_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "frontend")
+MOCKUP_FILE  = "Android_Screens_HHT_v2 (1).html"
+
+def db_ok():
+    try:
+        db = get_db()
+        try:
+            db.execute("SELECT 1").fetchone()
+        finally:
+            db.close()
+        return True
+    except Exception:
+        return False
+
+@app.route("/api/health", methods=["GET"])
+def health():
+    up = db_ok()
+    return jsonify({"success": up, "status": "ok" if up else "db_error",
+                    "time": now_str()}), 200 if up else 503
+
+@app.route("/", methods=["GET"])
+def index():
+    up = db_ok()
+    colour, label = ("#16a34a", "Running") if up else ("#dc2626", "Database error")
+    return f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HHT Backend</title>
+<style>
+ body{{font-family:Segoe UI,system-ui,sans-serif;background:#f4f5f7;margin:0;padding:48px 16px;color:#1f2937}}
+ .card{{max-width:560px;margin:auto;background:#fff;border-radius:12px;padding:32px;box-shadow:0 1px 4px rgba(0,0,0,.08)}}
+ h1{{margin:0 0 8px;font-size:22px}}
+ .pill{{display:inline-block;padding:4px 12px;border-radius:999px;color:#fff;background:{colour};font-size:14px}}
+ dl{{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:24px 0}}
+ dt{{color:#6b7280}} dd{{margin:0;font-family:Consolas,monospace}}
+ a{{color:#2563eb}}
+</style></head><body><div class="card">
+ <h1>HHT User Management — Backend</h1>
+ <span class="pill">{label}</span>
+ <dl>
+  <dt>API base</dt><dd>{request.host_url}api/</dd>
+  <dt>Server time</dt><dd>{now_str()}</dd>
+ </dl>
+ <p><a href="/admin">Infra Manager dashboard</a> · <a href="/api/health">Health check (JSON)</a> · <a href="/mockup">Android screen mockup</a></p>
+ <p style="color:#6b7280;font-size:13px">The API is used by the HHT Android app; all /api endpoints except login and health need a JWT.</p>
+</div></body></html>"""
+
+@app.route("/mockup", methods=["GET"])
+def mockup():
+    return send_from_directory(FRONTEND_DIR, MOCKUP_FILE)
 
 # ─────────────────────────────────────────────────────────────────────────────
 # AUTH

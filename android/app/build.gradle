@@ -17,7 +17,7 @@ android {
         versionName "1.0.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         // Change BASE_URL to your server IP/hostname before building
-        buildConfigField "String", "BASE_URL", '"http://192.168.1.100:5000"'
+        buildConfigField "String", "BASE_URL", '"http://192.168.151.27:5000"'
     }
 
     buildTypes {
@@ -26,7 +26,7 @@ android {
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
         debug {
-          buildConfigField "String", "BASE_URL", '"http://192.168.149.13:5000"'  // emulator localhost
+          buildConfigField "String", "BASE_URL", '"http://192.168.151.27:5000"'  // use '"http://10.0.2.2:5000"' for emulator + local backend
         }
     }
 
