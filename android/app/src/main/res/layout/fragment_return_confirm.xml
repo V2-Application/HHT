@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/bg_primary" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:gravity="center_horizontal"
+        android:padding="24dp" android:paddingTop="60dp">
+        <FrameLayout android:layout_width="80dp" android:layout_height="80dp"
+            android:background="@drawable/bg_success_ring_green" android:layout_marginBottom="14dp">
+            <TextView android:layout_width="match_parent" android:layout_height="match_parent"
+                android:text="✓" android:textSize="32sp" android:textColor="@color/accent_green" android:gravity="center"/>
+        </FrameLayout>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Return Recorded" android:textSize="18sp" android:textStyle="bold"
+            android:textColor="@color/text_primary" android:layout_marginBottom="8dp"/>
+        <TextView android:id="@+id/tvSubtitle" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Device status → Available" android:textSize="12sp"
+            android:textColor="@color/text_secondary" android:gravity="center" android:layout_marginBottom="20dp"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:background="@drawable/bg_card_action_green"
+            android:padding="14dp" android:layout_marginBottom="16dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingVertical="5dp">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Doc No" android:textSize="11sp" android:textColor="@color/text_secondary"/>
+                <TextView android:id="@+id/tvDocNo" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ZRET000" android:textSize="11sp" android:textColor="@color/accent_green" android:fontFamily="@font/space_mono" android:textStyle="bold"/>
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingVertical="5dp">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="HHT Device" android:textSize="11sp" android:textColor="@color/text_secondary"/>
+                <TextView android:id="@+id/tvDeviceNo" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="HHT-0023" android:textSize="11sp" android:textColor="@color/accent_green" android:fontFamily="@font/space_mono" android:textStyle="bold"/>
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingVertical="5dp">
+                <TextView android:id="@+id/tvLabelReturnedBy" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Returned By" android:textSize="11sp" android:textColor="@color/text_secondary"/>
+                <TextView android:id="@+id/tvReturnedBy" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Rajesh Kumar" android:textSize="11sp" android:textColor="@color/accent_green" android:fontFamily="@font/space_mono" android:textStyle="bold"/>
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingVertical="5dp">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Section" android:textSize="11sp" android:textColor="@color/text_secondary"/>
+                <TextView android:id="@+id/tvSection" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="MSA" android:textSize="11sp" android:textColor="@color/accent_green" android:fontFamily="@font/space_mono" android:textStyle="bold"/>
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingVertical="5dp">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Condition" android:textSize="11sp" android:textColor="@color/text_secondary"/>
+                <TextView android:id="@+id/tvCondition" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="OK" android:textSize="11sp" android:textColor="@color/accent_green" android:fontFamily="@font/space_mono" android:textStyle="bold"/>
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingVertical="5dp">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Return Time" android:textSize="11sp" android:textColor="@color/text_secondary"/>
+                <TextView android:id="@+id/tvReturnTime" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="20:11:08" android:textSize="11sp" android:textColor="@color/accent_green" android:fontFamily="@font/space_mono" android:textStyle="bold"/>
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingVertical="5dp">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Received By" android:textSize="11sp" android:textColor="@color/text_secondary"/>
+                <TextView android:id="@+id/tvReceivedBy" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="INFRA_MGR" android:textSize="11sp" android:textColor="@color/accent_green" android:fontFamily="@font/space_mono" android:textStyle="bold"/>
+            </LinearLayout>
+        </LinearLayout>
+        <!-- Progress (infra only) -->
+        <LinearLayout android:id="@+id/layoutProgress" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="vertical"
+            android:background="@drawable/bg_card_dark" android:padding="12dp"
+            android:layout_marginBottom="16dp" android:visibility="gone">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:layout_marginBottom="6dp">
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:text="Today's Return Progress" android:textSize="10sp" android:textColor="@color/text_secondary"/>
+                <TextView android:id="@+id/tvProgressText" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="37 / 38" android:textSize="10sp" android:textColor="@color/accent_green"
+                    android:fontFamily="@font/space_mono" android:textStyle="bold"/>
+            </LinearLayout>
+            <ProgressBar android:id="@+id/progressReturn" style="@android:style/Widget.ProgressBar.Horizontal"
+                android:layout_width="match_parent" android:layout_height="6dp"
+                android:progressTint="@color/accent_green" android:progressBackgroundTint="@color/bg_surface3"
+                android:progress="97"/>
+        </LinearLayout>
+        <Button android:id="@+id/btnScanNext" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/btn_scan_next" style="@style/Btn.Primary.Green" android:layout_marginBottom="10dp"/>
+        <Button android:id="@+id/btnBackOverview" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/btn_back_overview" style="@style/Btn.Secondary"/>
+    </LinearLayout>
+</ScrollView>

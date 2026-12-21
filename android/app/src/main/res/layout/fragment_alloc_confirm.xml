@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/bg_primary" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:gravity="center_horizontal"
+        android:padding="24dp" android:paddingTop="60dp">
+        <!-- Success ring -->
+        <FrameLayout android:layout_width="80dp" android:layout_height="80dp"
+            android:background="@drawable/bg_success_ring_purple" android:layout_marginBottom="14dp">
+            <TextView android:layout_width="match_parent" android:layout_height="match_parent"
+                android:text="✓" android:textSize="32sp" android:textColor="@color/accent_purple"
+                android:gravity="center"/>
+        </FrameLayout>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="HHTs Allocated to TL" android:textSize="18sp" android:textStyle="bold"
+            android:textColor="@color/text_primary" android:layout_marginBottom="8dp"/>
+        <TextView android:id="@+id/tvSubtitle"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="15 devices assigned" android:textSize="12sp"
+            android:textColor="@color/text_secondary" android:gravity="center"
+            android:layout_marginBottom="20dp"/>
+        <!-- Detail card -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:background="@drawable/bg_card_action_purple"
+            android:padding="14dp" android:layout_marginBottom="16dp">
+            <include layout="@layout/item_confirm_row" android:id="@+id/rowDocNo"/>
+            <include layout="@layout/item_confirm_row" android:id="@+id/rowTlName"/>
+            <include layout="@layout/item_confirm_row" android:id="@+id/rowSection"/>
+            <include layout="@layout/item_confirm_row" android:id="@+id/rowShift"/>
+            <include layout="@layout/item_confirm_row" android:id="@+id/rowDevices"/>
+            <include layout="@layout/item_confirm_row" android:id="@+id/rowTime"/>
+        </LinearLayout>
+        <!-- Stub TextViews used by Fragment code -->
+        <TextView android:id="@+id/tvDocNo" android:layout_width="wrap_content" android:layout_height="wrap_content" android:visibility="gone"/>
+        <TextView android:id="@+id/tvTlName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:visibility="gone"/>
+        <TextView android:id="@+id/tvSection" android:layout_width="wrap_content" android:layout_height="wrap_content" android:visibility="gone"/>
+        <TextView android:id="@+id/tvShift" android:layout_width="wrap_content" android:layout_height="wrap_content" android:visibility="gone"/>
+        <TextView android:id="@+id/tvDevices" android:layout_width="wrap_content" android:layout_height="wrap_content" android:visibility="gone"/>
+        <TextView android:id="@+id/tvTime" android:layout_width="wrap_content" android:layout_height="wrap_content" android:visibility="gone"/>
+        <Button android:id="@+id/btnAllocateAnother" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/btn_allocate_another" style="@style/Btn.Primary.Purple" android:layout_marginBottom="10dp"/>
+        <Button android:id="@+id/btnHome" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/btn_back_home" style="@style/Btn.Secondary"/>
+    </LinearLayout>
+</ScrollView>

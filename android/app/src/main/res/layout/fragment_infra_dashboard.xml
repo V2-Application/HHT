@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/bg_primary">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:padding="14dp" android:paddingTop="40dp" android:background="@drawable/bg_topbar">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:id="@+id/tvDate" android:text="08 APR 2026 · MORNING SHIFT"
+                android:textSize="9sp" android:fontFamily="@font/space_mono" android:textColor="@color/text_secondary"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Supervisor Overview" android:textSize="16sp" android:textStyle="bold" android:textColor="@color/text_primary"/>
+        </LinearLayout>
+    </LinearLayout>
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout android:id="@+id/swipeRefresh"
+        android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <ScrollView android:layout_width="match_parent" android:layout_height="match_parent">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                <!-- Alert banner -->
+                <TextView android:id="@+id/tvAlertBanner"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="⚠ 2 devices not returned — alert sent to TLs"
+                    android:textSize="11sp" android:textColor="@color/accent_danger"
+                    android:background="@drawable/bg_alert_banner"
+                    android:padding="12dp" android:layout_margin="14dp"
+                    android:textStyle="bold" android:visibility="gone"/>
+                <!-- KPI grid 2x2 -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:paddingHorizontal="14dp" android:layout_marginBottom="6dp">
+                    <LinearLayout android:layout_width="0dp" android:layout_height="120dp" android:layout_weight="1"
+                        android:orientation="vertical" android:background="@drawable/bg_kpi_tile"
+                        android:padding="14dp" android:layout_marginEnd="10dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="TOTAL HHTs" style="@style/Text.KpiLabel" android:layout_marginBottom="8dp"/>
+                        <TextView android:id="@+id/tvTotalHhts" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="48" android:fontFamily="@font/space_mono" android:textSize="36sp" android:textStyle="bold" android:textColor="@color/text_primary"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Active devices" android:textSize="10sp" android:textColor="@color/text_secondary"/>
+                        <ProgressBar android:layout_width="match_parent" android:layout_height="4dp"
+                            style="@android:style/Widget.ProgressBar.Horizontal" android:progressTint="@color/text_tertiary"
+                            android:progressBackgroundTint="@color/bg_surface3" android:progress="100" android:layout_marginTop="8dp"/>
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="0dp" android:layout_height="120dp" android:layout_weight="1"
+                        android:orientation="vertical" android:background="@drawable/bg_kpi_tile"
+                        android:padding="14dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="ISSUED TODAY" style="@style/Text.KpiLabel" android:layout_marginBottom="8dp"/>
+                        <TextView android:id="@+id/tvIssuedToday" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="38" android:fontFamily="@font/space_mono" android:textSize="36sp" android:textStyle="bold" android:textColor="@color/accent_warn"/>
+                        <TextView android:id="@+id/tvUtilPct" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="79% utilisation" android:textSize="10sp" android:textColor="@color/text_secondary"/>
+                        <ProgressBar android:id="@+id/progressIssued" android:layout_width="match_parent" android:layout_height="4dp"
+                            style="@android:style/Widget.ProgressBar.Horizontal" android:progressTint="@color/accent_warn"
+                            android:progressBackgroundTint="@color/bg_surface3" android:progress="79" android:layout_marginTop="8dp"/>
+                    </LinearLayout>
+                </LinearLayout>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:paddingHorizontal="14dp" android:layout_marginBottom="14dp">
+                    <LinearLayout android:layout_width="0dp" android:layout_height="120dp" android:layout_weight="1"
+                        android:orientation="vertical" android:background="@drawable/bg_kpi_tile"
+                        android:padding="14dp" android:layout_marginEnd="10dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="RETURNED" style="@style/Text.KpiLabel" android:layout_marginBottom="8dp"/>
+                        <TextView android:id="@+id/tvReturned" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="36" android:fontFamily="@font/space_mono" android:textSize="36sp" android:textStyle="bold" android:textColor="@color/accent_green"/>
+                        <TextView android:id="@+id/tvReturnPct" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="95% return rate" android:textSize="10sp" android:textColor="@color/text_secondary"/>
+                        <ProgressBar android:id="@+id/progressReturned" android:layout_width="match_parent" android:layout_height="4dp"
+                            style="@android:style/Widget.ProgressBar.Horizontal" android:progressTint="@color/accent_green"
+                            android:progressBackgroundTint="@color/bg_surface3" android:progress="95" android:layout_marginTop="8dp"/>
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="0dp" android:layout_height="120dp" android:layout_weight="1"
+                        android:orientation="vertical" android:background="@drawable/bg_alert_banner"
+                        android:padding="14dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="MISSING" style="@style/Text.KpiLabel" android:textColor="@color/accent_danger" android:layout_marginBottom="8dp"/>
+                        <TextView android:id="@+id/tvMissing" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="2" android:fontFamily="@font/space_mono" android:textSize="36sp" android:textStyle="bold" android:textColor="@color/accent_danger"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Pending after 20:00" android:textSize="10sp" android:textColor="@color/accent_danger"/>
+                    </LinearLayout>
+                </LinearLayout>
+                <!-- By section -->
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="BY SECTION" style="@style/Text.Mono"
+                    android:paddingHorizontal="14dp" android:paddingVertical="8dp"
+                    android:background="@color/bg_surface2"/>
+                <LinearLayout android:id="@+id/sectionContainer"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical"/>
+                <Button android:id="@+id/btnIssueStatus"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="VIEW FULL STATUS" android:textSize="11sp" android:fontFamily="@font/space_mono"
+                    android:textColor="@color/accent_cyan" android:background="@drawable/bg_card_action_cyan"
+                    android:padding="14dp" android:layout_margin="14dp"/>
+                <View android:layout_width="match_parent" android:layout_height="20dp"/>
+            </LinearLayout>
+        </ScrollView>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+</LinearLayout>

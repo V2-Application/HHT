@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/bg_primary">
+
+    <!-- Top bar -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:padding="14dp" android:paddingTop="40dp"
+        android:background="@drawable/bg_topbar">
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:text="🔔 Alert Centre" android:textSize="14sp"
+            android:textStyle="bold" android:textColor="@color/text_primary"/>
+        <TextView android:id="@+id/tvDateLabel"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textSize="10sp" android:textColor="@color/text_secondary"
+            android:fontFamily="@font/space_mono"/>
+    </LinearLayout>
+
+    <!-- Summary bar -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:padding="8dp"
+        android:background="@color/bg_surface2">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical" android:gravity="center"
+            android:background="@drawable/bg_kpi_tile" android:padding="8dp" android:layout_marginEnd="6dp">
+            <TextView android:id="@+id/tvCritCount" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="0"
+                android:fontFamily="@font/space_mono" android:textSize="18sp"
+                android:textStyle="bold" android:textColor="@color/accent_danger"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="CRITICAL" style="@style/Text.KpiLabel"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical" android:gravity="center"
+            android:background="@drawable/bg_kpi_tile" android:padding="8dp" android:layout_marginEnd="6dp">
+            <TextView android:id="@+id/tvWarnCount" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="0"
+                android:fontFamily="@font/space_mono" android:textSize="18sp"
+                android:textStyle="bold" android:textColor="@color/accent_warn"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="WARNING" style="@style/Text.KpiLabel"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical" android:gravity="center"
+            android:background="@drawable/bg_kpi_tile" android:padding="8dp" android:layout_marginEnd="6dp">
+            <TextView android:id="@+id/tvInfoCount" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="0"
+                android:fontFamily="@font/space_mono" android:textSize="18sp"
+                android:textStyle="bold" android:textColor="@color/accent_cyan"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="INFO" style="@style/Text.KpiLabel"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical" android:gravity="center"
+            android:background="@drawable/bg_kpi_tile" android:padding="8dp">
+            <TextView android:id="@+id/tvDoneCount" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="0"
+                android:fontFamily="@font/space_mono" android:textSize="18sp"
+                android:textStyle="bold" android:textColor="@color/accent_green"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="RESOLVED" style="@style/Text.KpiLabel"/>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Tab layout -->
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/tabLayout"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:background="@color/bg_surface2"
+        app:tabTextColor="@color/text_secondary"
+        app:tabSelectedTextColor="@color/accent_danger"
+        app:tabIndicatorColor="@color/accent_danger"
+        app:tabIndicatorHeight="2dp"
+        app:tabTextAppearance="@style/Text.Mono"
+        xmlns:app="http://schemas.android.com/apk/res-auto">
+        <com.google.android.material.tabs.TabItem
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="CRITICAL"/>
+        <com.google.android.material.tabs.TabItem
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="WARN"/>
+        <com.google.android.material.tabs.TabItem
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="INFO"/>
+        <com.google.android.material.tabs.TabItem
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="DONE"/>
+    </com.google.android.material.tabs.TabLayout>
+
+    <!-- Shimmer placeholder -->
+    <com.facebook.shimmer.ShimmerFrameLayout
+        android:id="@+id/shimmer"
+        android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="14dp">
+            <View android:layout_width="match_parent" android:layout_height="80dp"
+                android:background="@drawable/bg_card_dark" android:layout_marginBottom="8dp"/>
+            <View android:layout_width="match_parent" android:layout_height="80dp"
+                android:background="@drawable/bg_card_dark" android:layout_marginBottom="8dp"/>
+            <View android:layout_width="match_parent" android:layout_height="80dp"
+                android:background="@drawable/bg_card_dark"/>
+        </LinearLayout>
+    </com.facebook.shimmer.ShimmerFrameLayout>
+
+    <!-- Alert list -->
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/swipeRefresh"
+        android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvAlerts"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:clipToPadding="false" android:paddingBottom="16dp"/>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+</LinearLayout>

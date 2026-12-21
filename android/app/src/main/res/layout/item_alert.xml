@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="horizontal" android:padding="12dp" android:paddingHorizontal="14dp"
+    android:background="@color/bg_surface">
+    <!-- Icon -->
+    <LinearLayout android:layout_width="38dp" android:layout_height="38dp"
+        android:background="@drawable/bg_alert_banner" android:gravity="center"
+        android:layout_marginEnd="10dp" android:layout_marginTop="2dp">
+        <TextView android:id="@+id/tvIcon"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="🚨" android:textSize="18sp"/>
+    </LinearLayout>
+    <!-- Body -->
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+        android:layout_weight="1" android:orientation="vertical">
+        <TextView android:id="@+id/tvTitle"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Alert Title" android:textSize="12sp"
+            android:textStyle="bold" android:textColor="@color/text_primary"
+            android:lineSpacingMultiplier="1.2"/>
+        <TextView android:id="@+id/tvMessage"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Alert message" android:textSize="10sp"
+            android:textColor="@color/text_secondary" android:layout_marginTop="2dp"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical"
+            android:layout_marginTop="3dp">
+            <TextView android:id="@+id/tvTime"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:text="20:12" android:textSize="9sp"
+                android:fontFamily="@font/space_mono" android:textColor="@color/text_tertiary"/>
+            <TextView android:id="@+id/tvType"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="CRITICAL" android:textSize="9sp"
+                android:fontFamily="@font/space_mono" android:textStyle="bold"
+                android:textColor="@color/accent_danger"/>
+        </LinearLayout>
+        <!-- Action buttons -->
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginTop="8dp">
+            <TextView android:id="@+id/btnResolve"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Resolve" android:textSize="10sp" android:textStyle="bold"
+                android:textColor="@color/accent_green"
+                android:background="@drawable/bg_badge_returned"
+                android:paddingHorizontal="12dp" android:paddingVertical="5dp"
+                android:layout_marginEnd="8dp"
+                android:clickable="true" android:focusable="true"/>
+        </LinearLayout>
+    </LinearLayout>
+    <!-- bottom divider -->
+    <View android:layout_width="match_parent" android:layout_height="1dp"
+        android:background="@color/border_cyan" android:layout_gravity="bottom"/>
+</LinearLayout>

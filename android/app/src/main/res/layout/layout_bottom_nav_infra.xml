@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- layout_bottom_nav_infra.xml -->
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+        android:orientation="horizontal">
+        <LinearLayout android:id="@+id/navHome" android:layout_width="0dp"
+            android:layout_height="match_parent" android:layout_weight="1"
+            android:orientation="vertical" android:gravity="center" android:clickable="true" android:focusable="true">
+            <ImageView android:layout_width="22dp" android:layout_height="22dp"
+                android:src="@drawable/ic_home" android:tint="@color/accent_purple"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Home" android:textSize="8sp" android:fontFamily="@font/space_mono"
+                android:textColor="@color/accent_purple"/>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/navInventory" android:layout_width="0dp"
+            android:layout_height="match_parent" android:layout_weight="1"
+            android:orientation="vertical" android:gravity="center" android:clickable="true" android:focusable="true">
+            <ImageView android:layout_width="22dp" android:layout_height="22dp"
+                android:src="@drawable/ic_hht_logo" android:tint="@color/text_tertiary"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Inventory" android:textSize="8sp" android:fontFamily="@font/space_mono"
+                android:textColor="@color/text_tertiary"/>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/navAlerts" android:layout_width="0dp"
+            android:layout_height="match_parent" android:layout_weight="1"
+            android:orientation="vertical" android:gravity="center" android:clickable="true" android:focusable="true">
+            <ImageView android:layout_width="22dp" android:layout_height="22dp"
+                android:src="@drawable/ic_bell" android:tint="@color/accent_danger"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Alerts" android:textSize="8sp" android:fontFamily="@font/space_mono"
+                android:textColor="@color/accent_danger"/>
+        </LinearLayout>
+    </LinearLayout>
+</merge>

@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HHT User Management — Android Screen Designs v2</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080C18;
+    --surface: #0F1624;
+    --surface2: #161F30;
+    --surface3: #1E2A40;
+    --accent: #00D4FF;
+    --accent2: #00FF94;
+    --warn: #FFB800;
+    --danger: #FF4757;
+    --purple: #A855F7;
+    --text: #E8EDF5;
+    --text2: #7A8BA8;
+    --text3: #3D4E66;
+    --border: rgba(0,212,255,0.12);
+    --phone-w: 310px;
+    --phone-h: 650px;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── PAGE HEADER ── */
+  .page-header {
+    text-align: center;
+    padding: 64px 20px 20px;
+    position: relative;
+    z-index: 1;
+  }
+  .page-header .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0,212,255,0.08);
+    border: 1px solid rgba(0,212,255,0.3);
+    color: var(--accent);
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    padding: 6px 18px;
+    border-radius: 20px;
+    margin-bottom: 22px;
+    text-transform: uppercase;
+  }
+  .page-header h1 {
+    font-size: 44px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #E8EDF5 0%, #00D4FF 55%, #00FF94 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 14px;
+    line-height: 1.1;
+  }
+  .page-header p {
+    color: var(--text2);
+    font-size: 15px;
+    max-width: 640px;
+    margin: 0 auto 40px;
+    line-height: 1.65;
+  }
+
+  /* ── FLOW SECTION LABEL ── */
+  .flow-section {
+    text-align: center;
+    padding: 32px 20px 8px;
+    position: relative;
+    z-index: 1;
+  }
+  .flow-section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--text2);
+    text-transform: uppercase;
+  }
+  .flow-section-label::before,
+  .flow-section-label::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--text3));
+  }
+  .flow-section-label::after { background: linear-gradient(90deg, var(--text3), transparent); }
+
+  /* ── SCREENS GRID ── */
+  .screens-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    justify-content: center;
+    padding: 12px 40px 80px;
+    max-width: 1700px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .screen-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  .screen-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--text3);
+    text-transform: uppercase;
+  }
+  .screen-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    text-align: center;
+    line-height: 1.3;
+  }
+  .screen-subtitle {
+    font-size: 11px;
+    color: var(--text2);
+    text-align: center;
+    margin-top: -8px;
+  }
+  .role-tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 9px;
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+  .role-infra { background: rgba(168,85,247,0.15); border: 1px solid rgba(168,85,247,0.4); color: var(--purple); }
+  .role-tl { background: rgba(0,212,255,0.1); border: 1px solid rgba(0,212,255,0.3); color: var(--accent); }
+  .role-super { background: rgba(255,184,0,0.12); border: 1px solid rgba(255,184,0,0.35); color: var(--warn); }
+
+  /* ── PHONE SHELL ── */
+  .phone {
+    width: var(--phone-w);
+    height: var(--phone-h);
+    background: #0A1020;
+    border-radius: 38px;
+    border: 1.5px solid rgba(0,212,255,0.25);
+    box-shadow:
+      0 0 0 1px rgba(0,0,0,0.5),
+      0 40px 100px rgba(0,0,0,0.7),
+      inset 0 1px 0 rgba(255,255,255,0.05);
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  .phone::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 96px; height: 20px;
+    background: #070C18;
+    border-radius: 0 0 14px 14px;
+    z-index: 100;
+    border: 1px solid rgba(0,212,255,0.1);
+    border-top: none;
+  }
+
+  /* STATUS BAR */
+  .sbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 26px 18px 5px;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--text2);
+    flex-shrink: 0;
+  }
+  .sbar-icons { display: flex; gap: 5px; align-items: center; }
+  .sbar-icons svg { width: 13px; height: 13px; }
+
+  .scr { flex: 1; overflow: hidden; display: flex; flex-direction: column; }
+
+  /* ══════════════════════════════════════════════
+     SCREEN 1A — LOGIN (IT INFRA MANAGER)
+  ══════════════════════════════════════════════ */
+  .s1 {
+    flex: 1;
+    background: linear-gradient(175deg, #080C18 0%, #0D1428 50%, #080F20 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+    padding: 20px 18px 16px;
+  }
+  .s1-logo-wrap {
+    position: relative;
+    margin-bottom: 16px;
+  }
+  .s1-logo {
+    width: 64px; height: 64px;
+    background: linear-gradient(135deg, #7C3AED 0%, #A855F7 100%);
+    border-radius: 18px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 32px rgba(168,85,247,0.4), 0 0 0 8px rgba(168,85,247,0.08);
+  }
+  .s1-logo svg { width: 34px; height: 34px; fill: white; }
+  .s1-role-badge {
+    position: absolute; bottom: -8px; right: -10px;
+    background: #A855F7;
+    color: white;
+    font-size: 8px;
+    font-family: 'Space Mono', monospace;
+    padding: 2px 6px;
+    border-radius: 6px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+  }
+  .s1-appname {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    color: var(--purple);
+    letter-spacing: 3px;
+    margin-bottom: 3px;
+    margin-top: 12px;
+  }
+  .s1-sub {
+    font-size: 10px;
+    color: var(--text2);
+    margin-bottom: 20px;
+    letter-spacing: 0.5px;
+    text-align: center;
+  }
+  .s1-divider {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .s1-divider-line { flex: 1; height: 1px; background: rgba(255,255,255,0.06); }
+  .s1-divider-text { font-size: 9px; color: var(--text3); font-family: 'Space Mono', monospace; letter-spacing: 1px; }
+  .inp {
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(168,85,247,0.2);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+  }
+  .inp-lbl { font-size: 9px; color: var(--purple); font-family: 'Space Mono', monospace; letter-spacing: 1px; margin-bottom: 3px; text-transform: uppercase; }
+  .inp-val { font-size: 13px; color: var(--text); font-weight: 500; }
+  .inp-val.pass { letter-spacing: 3px; color: var(--text2); }
+  .role-select {
+    width: 100%;
+    background: rgba(168,85,247,0.08);
+    border: 1px solid rgba(168,85,247,0.35);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .role-select-lbl { font-size: 9px; color: var(--purple); font-family: 'Space Mono', monospace; letter-spacing: 1px; margin-bottom: 3px; text-transform: uppercase; }
+  .role-select-val { font-size: 12px; color: var(--purple); font-weight: 700; }
+  .role-select-icon { font-size: 16px; color: var(--purple); }
+  .s1-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #7C3AED 0%, #A855F7 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 13px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .s1-btn svg { width: 16px; height: 16px; fill: white; }
+  .s1-footer { font-size: 9px; color: var(--text3); margin-top: 14px; font-family: 'Space Mono', monospace; text-align: center; }
+
+  /* ══════════════════════════════════════════════
+     SCREEN 1B — INFRA MANAGER HOME
+  ══════════════════════════════════════════════ */
+  .topbar {
+    background: var(--surface2);
+    padding: 12px 14px 10px;
+    border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-shrink: 0;
+  }
+  .topbar-title { font-family: 'Space Mono', monospace; font-size: 11px; color: var(--accent); letter-spacing: 1px; }
+  .topbar-user { font-size: 10px; color: var(--text2); }
+  .topbar-user span { color: var(--purple); font-weight: 700; }
+
+  .s2 { flex: 1; background: var(--surface); display: flex; flex-direction: column; overflow: hidden; }
+  .greeting-band {
+    padding: 12px 14px 10px;
+    background: linear-gradient(135deg, rgba(168,85,247,0.08) 0%, transparent 100%);
+    border-bottom: 1px solid rgba(168,85,247,0.1);
+  }
+  .greet-name { font-size: 15px; font-weight: 700; color: var(--text); }
+  .greet-role { font-size: 10px; color: var(--purple); font-family: 'Space Mono', monospace; letter-spacing: 1px; margin-top: 2px; }
+  .greet-date { font-size: 10px; color: var(--text2); margin-top: 2px; }
+
+  .infra-kpi-row { display: flex; gap: 8px; padding: 10px 14px 6px; }
+  .infra-kpi {
+    flex: 1;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px;
+    text-align: center;
+  }
+  .infra-kpi-val { font-family: 'Space Mono', monospace; font-size: 20px; font-weight: 700; line-height: 1; margin-bottom: 3px; }
+  .infra-kpi-lbl { font-size: 8px; color: var(--text2); text-transform: uppercase; letter-spacing: 0.5px; }
+
+  .sec-lbl { padding: 8px 14px 4px; font-size: 9px; font-family: 'Space Mono', monospace; color: var(--text3); letter-spacing: 2px; text-transform: uppercase; }
+
+  .infra-action {
+    margin: 0 14px 8px;
+    display: flex; align-items: center; gap: 12px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    cursor: pointer;
+  }
+  .infra-action.highlight { border-color: rgba(168,85,247,0.4); background: rgba(168,85,247,0.07); }
+  .ia-icon {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .ia-icon.purple { background: rgba(168,85,247,0.2); }
+  .ia-icon.blue { background: rgba(0,212,255,0.15); }
+  .ia-icon.warn { background: rgba(255,184,0,0.15); }
+  .ia-icon svg { width: 18px; height: 18px; }
+  .ia-text { flex: 1; }
+  .ia-title { font-size: 12px; font-weight: 600; color: var(--text); }
+  .ia-desc { font-size: 10px; color: var(--text2); margin-top: 1px; }
+  .ia-count {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 20px;
+    background: rgba(168,85,247,0.2);
+    color: var(--purple);
+    font-weight: 700;
+  }
+  .ia-arrow { color: var(--text3); font-size: 14px; }
+
+  /* ══════════════════════════════════════════════
+     SCREEN 2 — ALLOCATE HHT TO SECTION / TL
+  ══════════════════════════════════════════════ */
+  .s3 { flex: 1; background: var(--surface); display: flex; flex-direction: column; overflow: hidden; }
+  .navbar {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px 9px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface2);
+    flex-shrink: 0;
+  }
+  .back-btn {
+    width: 26px; height: 26px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 7px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; color: var(--text);
+  }
+  .nav-title { font-size: 13px; font-weight: 600; color: var(--text); }
+  .nav-badge {
+    margin-left: auto;
+    font-size: 9px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    background: rgba(168,85,247,0.15);
+    color: var(--purple);
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 1px;
+  }
+
+  .alloc-scroll { flex: 1; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; overflow: hidden; }
+
+  .fld-lbl { font-size: 9px; font-family: 'Space Mono', monospace; color: var(--purple); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 5px; }
+  .fld-sel {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 13px; color: var(--text);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .fld-sel.active { border-color: rgba(168,85,247,0.45); background: rgba(168,85,247,0.06); }
+  .fld-sel .val { font-weight: 600; }
+  .fld-sel .ph { color: var(--text3); }
+  .fld-sel .arr { color: var(--text2); font-size: 11px; }
+
+  .tl-card {
+    background: var(--surface2);
+    border: 1px solid rgba(168,85,247,0.3);
+    border-radius: 11px;
+    padding: 11px 12px;
+  }
+  .tl-card-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .tl-avatar {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(168,85,247,0.3), rgba(168,85,247,0.1));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700; color: var(--purple);
+    font-family: 'Space Mono', monospace;
+    flex-shrink: 0;
+  }
+  .tl-name { font-size: 13px; font-weight: 600; color: var(--text); }
+  .tl-id { font-size: 10px; color: var(--text2); font-family: 'Space Mono', monospace; }
+  .tl-meta-row { display: flex; gap: 6px; }
+  .tl-meta-chip {
+    font-size: 9px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-family: 'Space Mono', monospace;
+  }
+  .tl-meta-chip.section { background: rgba(0,212,255,0.1); color: var(--accent); }
+  .tl-meta-chip.floor { background: rgba(0,255,148,0.1); color: var(--accent2); }
+  .tl-meta-chip.count { background: rgba(255,184,0,0.1); color: var(--warn); }
+
+  .qty-row { display: flex; gap: 8px; align-items: center; }
+  .qty-box {
+    flex: 1;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .qty-val { font-family: 'Space Mono', monospace; font-size: 20px; font-weight: 700; color: var(--text); }
+  .qty-btns { display: flex; gap: 6px; }
+  .qty-btn {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    background: rgba(168,85,247,0.15);
+    border: 1px solid rgba(168,85,247,0.3);
+    color: var(--purple);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 700; cursor: pointer;
+  }
+  .avail-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .avail-chip {
+    font-size: 10px;
+    padding: 4px 10px;
+    border-radius: 7px;
+    font-family: 'Space Mono', monospace;
+    background: var(--surface3);
+    border: 1px solid var(--border);
+    color: var(--text2);
+  }
+  .avail-chip.sel { background: rgba(0,212,255,0.12); border-color: rgba(0,212,255,0.4); color: var(--accent); }
+
+  .alloc-btn {
+    margin: 0 14px 14px;
+    background: linear-gradient(135deg, #7C3AED 0%, #A855F7 100%);
+    color: white; border: none; border-radius: 11px;
+    padding: 13px; font-size: 13px; font-weight: 700;
+    letter-spacing: 0.5px; cursor: pointer; text-align: center;
+    flex-shrink: 0;
+  }
+
+  /* ══════════════════════════════════════════════
+     SCREEN 3 — ALLOCATION SUCCESS
+  ══════════════════════════════════════════════ */
+  .s-success {
+    flex: 1; background: var(--surface);
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: center; padding: 24px 18px; gap: 12px;
+  }
+  .suc-ring {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: rgba(168,85,247,0.12);
+    border: 2px solid rgba(168,85,247,0.5);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 28px rgba(168,85,247,0.2);
+    font-size: 28px;
+  }
+  .suc-title { font-size: 17px; font-weight: 700; color: var(--text); text-align: center; }
+  .suc-sub { font-size: 11px; color: var(--text2); text-align: center; line-height: 1.5; }
+  .suc-card {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid rgba(168,85,247,0.25);
+    border-radius: 11px; padding: 12px;
+  }
+  .suc-row { display: flex; justify-content: space-between; font-size: 11px; padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.04); }
+  .suc-row:last-child { border-bottom: none; }
+  .suc-lbl { color: var(--text2); }
+  .suc-val { color: var(--purple); font-family: 'Space Mono', monospace; font-weight: 700; font-size: 11px; }
+  .suc-btn {
+    width: 100%; background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 11px; padding: 12px;
+    font-size: 12px; font-weight: 600; color: var(--text); cursor: pointer; text-align: center;
+  }
+
+  /* ══════════════════════════════════════════════
+     SCREEN 4 — TL HOME (unchanged style refresh)
+  ══════════════════════════════════════════════ */
+  .s-tlhome { flex: 1; background: var(--surface); display: flex; flex-direction: column; overflow: hidden; }
+  .tl-kpi-row { display: flex; gap: 7px; padding: 10px 14px 6px; }
+  .tl-kpi { flex: 1; background: var(--surface2); border: 1px solid var(--border); border-radius: 9px; padding: 8px 6px; text-align: center; }
+  .tl-kpi-v { font-family: 'Space Mono', monospace; font-size: 20px; font-weight: 700; line-height: 1; margin-bottom: 3px; }
+  .tl-kpi-l { font-size: 8px; color: var(--text2); text-transform: uppercase; letter-spacing: 0.5px; }
+
+  .act-btn {
+    margin: 0 14px 8px;
+    display: flex; align-items: center; gap: 12px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px; padding: 12px 14px; cursor: pointer;
+  }
+  .act-btn.blue-hl { border-color: rgba(0,212,255,0.35); background: rgba(0,212,255,0.06); }
+  .act-btn.green-hl { border-color: rgba(0,255,148,0.3); background: rgba(0,255,148,0.05); }
+  .act-ic {
+    width: 34px; height: 34px; border-radius: 9px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .act-ic.b { background: rgba(0,212,255,0.18); }
+  .act-ic.g { background: rgba(0,255,148,0.14); }
+  .act-ic.r { background: rgba(255,71,87,0.14); }
+  .act-ic svg { width: 17px; height: 17px; }
+  .act-t { font-size: 12px; font-weight: 600; color: var(--text); }
+  .act-d { font-size: 10px; color: var(--text2); margin-top: 1px; }
+  .act-arrow { margin-left: auto; color: var(--text3); font-size: 13px; }
+
+  .alloc-preview {
+    margin: 4px 14px 0;
+    background: rgba(168,85,247,0.07);
+    border: 1px solid rgba(168,85,247,0.25);
+    border-radius: 10px; padding: 9px 12px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .alloc-preview-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--purple); box-shadow: 0 0 6px var(--purple); }
+  .alloc-preview-txt { font-size: 10px; color: var(--text2); }
+  .alloc-preview-val { font-size: 10px; color: var(--purple); font-weight: 700; margin-left: 2px; }
+
+  /* ══════════════════════════════════════════════
+     SCREEN — ALERTS
+  ══════════════════════════════════════════════ */
+  .s-alerts { flex: 1; background: var(--surface); display: flex; flex-direction: column; overflow: hidden; }
+  .alerts-tabs {
+    display: flex; gap: 0;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface2);
+    flex-shrink: 0;
+  }
+  .atab {
+    flex: 1; padding: 10px 6px;
+    text-align: center;
+    font-size: 10px;
+    font-family: 'Space Mono', monospace;
+    color: var(--text2);
+    letter-spacing: 0.5px;
+    position: relative;
+    cursor: pointer;
+  }
+  .atab.active { color: var(--danger); }
+  .atab.active::after {
+    content: '';
+    position: absolute; bottom: 0; left: 10%; right: 10%;
+    height: 2px; background: var(--danger); border-radius: 2px 2px 0 0;
+  }
+  .atab .abadge {
+    display: inline-block;
+    background: var(--danger);
+    color: white;
+    font-size: 8px;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    line-height: 14px;
+    margin-left: 4px;
+    vertical-align: middle;
+  }
+  .atab .abadge.warn { background: var(--warn); }
+  .atab .abadge.ok { background: var(--accent2); }
+
+  .alert-list { flex: 1; overflow: hidden; }
+
+  /* Critical alert item */
+  .alert-item {
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    display: flex; align-items: flex-start; gap: 10px;
+  }
+  .alert-icon-wrap {
+    width: 36px; height: 36px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 16px;
+  }
+  .alert-icon-wrap.crit { background: rgba(255,71,87,0.15); }
+  .alert-icon-wrap.warn { background: rgba(255,184,0,0.12); }
+  .alert-icon-wrap.info { background: rgba(0,212,255,0.1); }
+  .alert-icon-wrap.ok { background: rgba(0,255,148,0.1); }
+
+  .alert-body { flex: 1; }
+  .alert-title { font-size: 12px; font-weight: 600; color: var(--text); line-height: 1.3; }
+  .alert-meta { font-size: 10px; color: var(--text2); margin-top: 2px; }
+  .alert-meta span { color: var(--accent); }
+  .alert-time { font-size: 9px; color: var(--text3); font-family: 'Space Mono', monospace; }
+  .alert-actions { display: flex; gap: 6px; margin-top: 7px; }
+  .alert-act-btn {
+    font-size: 10px; font-weight: 600;
+    padding: 4px 10px; border-radius: 7px;
+    cursor: pointer; border: 1px solid;
+  }
+  .alert-act-btn.red { background: rgba(255,71,87,0.12); border-color: rgba(255,71,87,0.35); color: var(--danger); }
+  .alert-act-btn.grey { background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.1); color: var(--text2); }
+  .alert-act-btn.grn { background: rgba(0,255,148,0.1); border-color: rgba(0,255,148,0.3); color: var(--accent2); }
+  .alert-act-btn.warn { background: rgba(255,184,0,0.1); border-color: rgba(255,184,0,0.3); color: var(--warn); }
+
+  .alert-summary-bar {
+    display: flex; gap: 8px;
+    padding: 8px 14px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface2);
+    flex-shrink: 0;
+  }
+  .asb-item {
+    flex: 1; text-align: center;
+    padding: 6px 4px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .asb-val { font-family: 'Space Mono', monospace; font-size: 16px; font-weight: 700; line-height: 1; }
+  .asb-lbl { font-size: 8px; color: var(--text2); margin-top: 3px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  /* ── REUSED BOTTOM NAV ── */
+  .bnav {
+    display: flex; background: var(--surface2);
+    border-top: 1px solid var(--border);
+    padding: 7px 0 3px; flex-shrink: 0;
+  }
+  .bnav-item {
+    flex: 1; display: flex; flex-direction: column; align-items: center;
+    gap: 2px; font-size: 8px; color: var(--text3);
+    font-family: 'Space Mono', monospace; padding: 3px 0;
+  }
+  .bnav-item.active { color: var(--accent); }
+  .bnav-item.active-warn { color: var(--danger); }
+  .bnav-item svg { width: 18px; height: 18px; }
+  .notif-dot {
+    position: relative;
+  }
+  .notif-dot::after {
+    content: '3';
+    position: absolute;
+    top: -3px; right: -6px;
+    width: 13px; height: 13px;
+    background: var(--danger);
+    border-radius: 50%;
+    font-size: 8px;
+    font-family: 'Space Mono', monospace;
+    color: white;
+    display: flex; align-items: center; justify-content: center;
+    line-height: 13px;
+    text-align: center;
+  }
+
+  /* ── MISC ── */
+  .sep { padding: 6px 14px 3px; font-size: 9px; font-family: 'Space Mono', monospace; color: var(--text3); letter-spacing: 2px; text-transform: uppercase; border-bottom: 1px solid rgba(255,255,255,0.04); }
+  .sp { flex-shrink: 0; height: 8px; }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="badge">Android UI · Screen Designs v2</div>
+  <h1>HHT User Management</h1>
+  <p>Updated flow: DC IT Infra Manager logs in → allocates HHT pool to Section Team Lead → TL issues devices to employees. Includes full Alerts centre with critical, warning & info notifications.</p>
+</div>
+
+<div class="flow-section">
+  <div class="flow-section-label">Flow 01 — DC IT Infra Manager</div>
+</div>
+
+<div class="screens-grid">
+
+  <!-- ══ SCREEN 01 · LOGIN (IT INFRA MANAGER) ══ -->
+  <div class="screen-wrap">
+    <div class="screen-label">Screen 01</div>
+    <div class="screen-title">Login</div>
+    <div class="role-tag role-infra">IT INFRA MANAGER</div>
+    <div class="phone">
+      <div class="sbar">
+        <span>08:00</span>
+        <div class="sbar-icons">
+          <svg viewBox="0 0 24 24" fill="currentColor" style="color:var(--accent2)"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4z"/></svg>
+        </div>
+      </div>
+      <div class="scr">
+        <div class="s1">
+          <div class="s1-logo-wrap">
+            <div class="s1-logo">
+              <svg viewBox="0 0 24 24"><path d="M20 3H4v10c0 2.21 1.79 4 4 4h6c2.21 0 4-1.79 4-4v-3h2c1.11 0 2-.89 2-2V5c0-1.11-.89-2-2-2zm0 5h-2V5h2v3zM4 19h16v2H4z"/></svg>
+            </div>
+            <div class="s1-role-badge">IT INFRA</div>
+          </div>
+          <div class="s1-appname">HHT · MGT</div>
+          <div class="s1-sub">Warehouse Device Management System</div>
+          <div class="s1-divider">
+            <div class="s1-divider-line"></div>
+            <div class="s1-divider-text">SAP AUTH</div>
+            <div class="s1-divider-line"></div>
+          </div>
+          <div class="inp">
+            <div class="inp-lbl">SAP User ID</div>
+            <div class="inp-val">INFRA_MGR_01</div>
+          </div>
+          <div class="inp">
+            <div class="inp-lbl">Password</div>
+            <div class="inp-val pass">••••••••••</div>
+          </div>
+          <div class="role-select">
+            <div>
+              <div class="role-select-lbl">Login Role</div>
+              <div class="role-select-val">🔧 DC IT Infra Manager</div>
+            </div>
+            <div class="role-select-icon">▾</div>
+          </div>
+          <div class="s1-btn">
+            <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
+            SIGN IN TO SAP
+          </div>
+          <div class="s1-footer">v1.0 · Secure Channel · TLS 1.3</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN 02 · INFRA MANAGER HOME ══ -->
+  <div class="screen-wrap">
+    <div class="screen-label">Screen 02</div>
+    <div class="screen-title">Infra Manager Home</div>
+    <div class="role-tag role-infra">IT INFRA MANAGER</div>
+    <div class="phone">
+      <div class="sbar">
+        <span>08:05</span>
+        <div class="sbar-icons">
+          <svg viewBox="0 0 24 24" fill="currentColor" style="color:var(--accent2)"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg>
+        </div>
+      </div>
+      <div class="scr">
+        <div class="s2">
+          <div class="topbar">
+            <div class="topbar-title">HHT · MGT</div>
+            <div class="topbar-user"><span>IT INFRA</span> · Venkat R</div>
+          </div>
+          <div class="greeting-band">
+            <div class="greet-name">Venkataraman R</div>
+            <div class="greet-role">DC IT INFRA MANAGER</div>
+            <div class="greet-date">08 Apr 2026 · Morning Shift</div>
+          </div>
+          <div class="infra-kpi-row">
+            <div class="infra-kpi">
+              <div class="infra-kpi-val" style="color:var(--text)">48</div>
+              <div class="infra-kpi-lbl">Total HHTs</div>
+            </div>
+            <div class="infra-kpi">
+              <div class="infra-kpi-val" style="color:var(--accent2)">44</div>
+              <div class="infra-kpi-lbl">Available</div>
+            </div>
+            <div class="infra-kpi">
+              <div class="infra-kpi-val" style="color:var(--warn)">2</div>
+              <div class="infra-kpi-lbl">In Repair</div>
+            </div>
+            <div class="infra-kpi">
+              <div class="infra-kpi-val" style="color:var(--danger)">2</div>
+              <div class="infra-kpi-lbl">Faulty</div>
+            </div>
+          </div>
+          <div class="sep">Actions</div>
+          <div class="sp"></div>
+          <div class="infra-action highlight">
+            <div class="ia-icon purple">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#A855F7" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+            </div>
+            <div class="ia-text">
+              <div class="ia-title">Allocate HHTs to Section TL</div>
+              <div class="ia-desc">Assign device pool to team leads</div>
+            </div>
+            <div class="ia-count">44</div>
+          </div>
+          <div class="infra-action" style="border-color:rgba(0,255,148,0.3);background:rgba(0,255,148,0.05);">
+            <div class="ia-icon" style="background:rgba(0,255,148,0.15);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#00FF94" stroke-width="2"><path d="M9 12l2 2 4-4M21 12c0 4.97-4.03 9-9 9S3 16.97 3 12 7.03 3 12 3s9 4.03 9 9z"/></svg>
+            </div>
+            <div class="ia-text">
+              <div class="ia-title">Return HHT from TL</div>
+              <div class="ia-desc">Collect devices back from sections</div>
+            </div>
+            <div class="ia-count" style="background:rgba(0,255,148,0.12);color:var(--accent2);">38</div>
+          </div>
+          <div class="infra-action">
+            <div class="ia-icon blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#00D4FF" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+            </div>
+            <div class="ia-text">
+              <div class="ia-title">Device Inventory</div>
+              <div class="ia-desc">View & update device status</div>
+            </div>
+            <div class="ia-arrow">›</div>
+          </div>
+          <div class="infra-action">
+            <div class="ia-icon warn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#FFB800" stroke-width="2"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+            </div>
+            <div class="ia-text">
+              <div class="ia-title">Alerts</div>
+              <div class="ia-desc">3 critical · 2 warnings</div>
+            </div>
+            <div class="ia-count" style="background:rgba(255,71,87,0.15);color:var(--danger);">5</div>
+          </div>
+        </div>
+      </div>
+      <div class="bnav">
+        <div class="bnav-item active">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+          Home
+        </div>
+        <div class="bnav-item">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V9h10v2z"/></svg>
+          Inventory
+        </div>
+        <div class="bnav-item active-warn notif-dot">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+          Alerts
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN 02B · RETURN HHT FROM TL (DC INFRA MANAGER) ══ -->
+  <div class="screen-wrap">
+    <div class="screen-label">Screen 02B</div>
+    <div class="screen-title">Return HHT<br>from Team Lead</div>
+    <div class="role-tag role-infra">IT INFRA MANAGER</div>
+    <div class="phone">
+      <div class="sbar">
+        <span>20:05</span>
+        <div class="sbar-icons">
+          <svg viewBox="0 0 24 24" fill="currentColor" style="color:var(--warn)"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4z"/></svg>
+        </div>
+      </div>
+      <div class="scr">
+        <div class="s3" style="background:var(--surface);">
+          <!-- Nav Bar -->
+          <div class="navbar">
+            <div class="back-btn">‹</div>
+            <div class="nav-title">Return HHT from TL</div>
+            <div class="nav-badge" style="background:rgba(0,255,148,0.12);color:var(--accent2);border:1px solid rgba(0,255,148,0.3);">END OF SHIFT</div>
+          </div>
+
+          <!-- Pending Return Summary Strip -->
+          <div style="display:flex;gap:7px;padding:10px 14px 6px;background:var(--surface2);border-bottom:1px solid var(--border);flex-shrink:0;">
+            <div style="flex:1;background:rgba(255,184,0,0.1);border:1px solid rgba(255,184,0,0.25);border-radius:9px;padding:7px 8px;text-align:center;">
+              <div style="font-family:'Space Mono',monospace;font-size:18px;font-weight:700;color:var(--warn);line-height:1;">38</div>
+              <div style="font-size:8px;color:var(--text2);margin-top:3px;text-transform:uppercase;letter-spacing:0.5px;">Issued</div>
+            </div>
+            <div style="flex:1;background:rgba(0,255,148,0.08);border:1px solid rgba(0,255,148,0.2);border-radius:9px;padding:7px 8px;text-align:center;">
+              <div style="font-family:'Space Mono',monospace;font-size:18px;font-weight:700;color:var(--accent2);line-height:1;">36</div>
+              <div style="font-size:8px;color:var(--text2);margin-top:3px;text-transform:uppercase;letter-spacing:0.5px;">Returned</div>
+            </div>
+            <div style="flex:1;background:rgba(255,71,87,0.1);border:1px solid rgba(255,71,87,0.25);border-radius:9px;padding:7px 8px;text-align:center;">
+              <div style="font-family:'Space Mono',monospace;font-size:18px;font-weight:700;color:var(--danger);line-height:1;">2</div>
+              <div style="font-size:8px;color:var(--text2);margin-top:3px;text-transform:uppercase;letter-spacing:0.5px;">Pending</div>
+            </div>
+          </div>
+
+          <!-- Scan / Enter Zone -->
+          <div style="margin:12px 14px 0;border:2px dashed rgba(0,255,148,0.35);border-radius:14px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:8px;background:rgba(0,255,148,0.03);flex-shrink:0;">
+            <div style="width:44px;height:44px;background:rgba(0,255,148,0.12);border-radius:12px;display:flex;align-items:center;justify-content:center;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#00FF94" stroke-width="2" width="24" height="24"><rect x="3" y="7" width="18" height="10" rx="1"/><path d="M7 7V5M12 7V5M17 7V5M7 17v2M12 17v2M17 17v2"/></svg>
+            </div>
+            <div style="font-size:12px;font-weight:700;color:var(--text);">Scan HHT Barcode / QR</div>
+            <div style="font-size:10px;color:var(--text2);text-align:center;line-height:1.4;">Point camera at device or enter number below</div>
+          </div>
+
+          <!-- Manual Entry Field -->
+          <div style="padding:10px 14px 0;flex-shrink:0;">
+            <div style="font-size:9px;font-family:'Space Mono',monospace;color:var(--accent2);letter-spacing:1px;text-transform:uppercase;margin-bottom:5px;">OR ENTER HHT NUMBER</div>
+            <div style="background:var(--surface2);border:1px solid rgba(0,255,148,0.4);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--text);display:flex;align-items:center;justify-content:space-between;">
+              <span style="font-weight:600;">HHT-0023</span>
+              <span style="font-size:11px;color:var(--accent2);">✓ Found</span>
+            </div>
+          </div>
+
+          <!-- Device Info Card (auto-populated after scan) -->
+          <div style="margin:10px 14px 0;background:var(--surface2);border:1px solid rgba(0,255,148,0.3);border-radius:12px;padding:12px;flex-shrink:0;">
+            <div style="font-size:9px;font-family:'Space Mono',monospace;color:var(--accent2);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;">Device Info — Auto Fetched</div>
+            <!-- TL row -->
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+              <div style="width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,rgba(168,85,247,0.3),rgba(168,85,247,0.1));display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-size:10px;color:var(--purple);font-weight:700;flex-shrink:0;">RK</div>
+              <div>
+                <div style="font-size:13px;font-weight:700;color:var(--text);">Rajesh Kumar</div>
+                <div style="font-size:10px;color:var(--text2);font-family:'Space Mono',monospace;">TL · EMP·TL·0012 · MSA</div>
+              </div>
+            </div>
+            <!-- Detail rows -->
+            <div style="display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid rgba(255,255,255,0.05);font-size:11px;">
+              <span style="color:var(--text2);">HHT Device</span><span style="color:var(--text);font-weight:600;font-family:'Space Mono',monospace;">HHT-0023</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid rgba(255,255,255,0.05);font-size:11px;">
+              <span style="color:var(--text2);">Allocated At</span><span style="color:var(--text);font-weight:600;">08:09 AM</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid rgba(255,255,255,0.05);font-size:11px;">
+              <span style="color:var(--text2);">Section</span><span style="color:var(--accent);font-weight:600;">MSA</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid rgba(255,255,255,0.05);font-size:11px;">
+              <span style="color:var(--text2);">Duration Out</span>
+              <span style="background:rgba(255,184,0,0.15);border:1px solid rgba(255,184,0,0.3);border-radius:6px;padding:2px 8px;font-size:10px;color:var(--warn);font-family:'Space Mono',monospace;">11h 56m</span>
+            </div>
+            <!-- Device Condition -->
+            <div style="margin-top:8px;">
+              <div style="font-size:9px;font-family:'Space Mono',monospace;color:var(--purple);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;">Device Condition</div>
+              <div style="display:flex;gap:6px;">
+                <div style="flex:1;background:rgba(0,255,148,0.12);border:1.5px solid var(--accent2);border-radius:8px;padding:6px;text-align:center;font-size:10px;color:var(--accent2);font-family:'Space Mono',monospace;font-weight:700;">OK</div>
+                <div style="flex:1;background:var(--surface3);border:1px solid var(--border);border-radius:8px;padding:6px;text-align:center;font-size:10px;color:var(--text2);font-family:'Space Mono',monospace;">FAULTY</div>
+                <div style="flex:1;background:var(--surface3);border:1px solid var(--border);border-radius:8px;padding:6px;text-align:center;font-size:10px;color:var(--text2);font-family:'Space Mono',monospace;">REPAIR</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Confirm Button -->
+          <div style="margin:10px 14px 12px;background:linear-gradient(135deg,#0AAA6A,#00FF94 120%);color:#000;border:none;border-radius:11px;padding:13px;font-size:13px;font-weight:700;letter-spacing:0.5px;cursor:pointer;text-align:center;flex-shrink:0;">
+            CONFIRM RETURN ✓
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN 02C · BULK RETURN OVERVIEW (DC INFRA MANAGER) ══ -->
+  <div class="screen-wrap">
+    <div class="screen-label">Screen 02C</div>
+    <div class="screen-title">Bulk Return Overview</div>
+    <div class="screen-subtitle">All Sections · End of Shift</div>
+    <div class="role-tag role-infra">IT INFRA MANAGER</div>
+    <div class="phone">
+      <div class="sbar">
+        <span>20:10</span>
+        <div class="sbar-icons">
+          <svg viewBox="0 0 24 24" fill="currentColor" style="color:var(--warn)"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg>
+        </div>
+      </div>
+      <div class="scr">
+        <div style="flex:1;background:var(--surface);display:flex;flex-direction:column;overflow:hidden;">
+          <div class="navbar">
+            <div class="back-btn">‹</div>
+            <div class="nav-title">Return Overview</div>
+            <div class="nav-badge" style="background:rgba(255,71,87,0.12);color:var(--danger);border:1px solid rgba(255,71,87,0.3);">2 PENDING</div>
+          </div>
+
+          <!-- Date/Shift strip -->
+          <div style="padding:8px 14px;background:var(--surface2);border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-shrink:0;">
+            <div style="font-size:10px;color:var(--text2);font-family:'Space Mono',monospace;">08 APR 2026 · MORNING SHIFT</div>
+            <div style="font-size:10px;color:var(--accent);font-weight:700;">All Sections</div>
+          </div>
+
+          <!-- Filter chips -->
+          <div style="display:flex;gap:7px;padding:8px 14px;border-bottom:1px solid var(--border);flex-shrink:0;overflow:hidden;">
+            <div style="background:rgba(0,255,148,0.12);border:1px solid rgba(0,255,148,0.35);border-radius:20px;padding:4px 10px;font-size:9px;color:var(--accent2);font-family:'Space Mono',monospace;">ALL TLs</div>
+            <div style="background:var(--surface2);border:1px solid var(--border);border-radius:20px;padding:4px 10px;font-size:9px;color:var(--text2);font-family:'Space Mono',monospace;">MSA</div>
+            <div style="background:var(--surface2);border:1px solid var(--border);border-radius:20px;padding:4px 10px;font-size:9px;color:var(--text2);font-family:'Space Mono',monospace;">FLOOR</div>
+            <div style="background:var(--surface2);border:1px solid var(--border);border-radius:20px;padding:4px 10px;font-size:9px;color:var(--text2);font-family:'Space Mono',monospace;">PACK</div>
+          </div>
+
+          <!-- TL return status list -->
+          <div style="flex:1;overflow:hidden;">
+            <!-- TL Row 1 — Fully Returned -->
+            <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.04);">
+              <div style="width:38px;height:38px;border-radius:10px;background:rgba(0,255,148,0.1);border:1px solid rgba(0,255,148,0.3);display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-size:10px;color:var(--accent2);font-weight:700;flex-shrink:0;">PK</div>
+              <div style="flex:1;">
+                <div style="font-size:12px;font-weight:600;color:var(--text);">Pradeep K · Floor TL</div>
+                <div style="font-size:10px;color:var(--text2);margin-top:1px;">12/12 returned · 19:45</div>
+                <div style="height:4px;background:rgba(255,255,255,0.07);border-radius:2px;margin-top:5px;overflow:hidden;"><div style="width:100%;height:100%;background:var(--accent2);border-radius:2px;"></div></div>
+              </div>
+              <div style="font-size:9px;font-family:'Space Mono',monospace;padding:3px 8px;border-radius:20px;background:rgba(0,255,148,0.12);color:var(--accent2);font-weight:700;">DONE</div>
+            </div>
+            <!-- TL Row 2 — Fully Returned -->
+            <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.04);">
+              <div style="width:38px;height:38px;border-radius:10px;background:rgba(0,255,148,0.1);border:1px solid rgba(0,255,148,0.3);display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-size:10px;color:var(--accent2);font-weight:700;flex-shrink:0;">SM</div>
+              <div style="flex:1;">
+                <div style="font-size:12px;font-weight:600;color:var(--text);">Sunita M · Packing TL</div>
+                <div style="font-size:10px;color:var(--text2);margin-top:1px;">8/8 returned · 19:52</div>
+                <div style="height:4px;background:rgba(255,255,255,0.07);border-radius:2px;margin-top:5px;overflow:hidden;"><div style="width:100%;height:100%;background:var(--accent2);border-radius:2px;"></div></div>
+              </div>
+              <div style="font-size:9px;font-family:'Space Mono',monospace;padding:3px 8px;border-radius:20px;background:rgba(0,255,148,0.12);color:var(--accent2);font-weight:700;">DONE</div>
+            </div>
+            <!-- TL Row 3 — Partially returned -->
+            <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.04);background:rgba(255,184,0,0.04);">
+              <div style="width:38px;height:38px;border-radius:10px;background:rgba(168,85,247,0.15);border:1px solid rgba(168,85,247,0.35);display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-size:10px;color:var(--purple);font-weight:700;flex-shrink:0;">RK</div>
+              <div style="flex:1;">
+                <div style="font-size:12px;font-weight:600;color:var(--text);">Rajesh K · MSA TL</div>
+                <div style="font-size:10px;color:var(--warn);margin-top:1px;">14/15 returned · <span style="color:var(--danger)">1 pending</span></div>
+                <div style="height:4px;background:rgba(255,255,255,0.07);border-radius:2px;margin-top:5px;overflow:hidden;"><div style="width:93%;height:100%;background:var(--warn);border-radius:2px;"></div></div>
+              </div>
+              <div style="font-size:9px;font-family:'Space Mono',monospace;padding:3px 8px;border-radius:20px;background:rgba(255,184,0,0.15);color:var(--warn);font-weight:700;">1 LEFT</div>
+            </div>
+            <!-- TL Row 4 — Partially returned, critical -->
+            <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.04);background:rgba(255,71,87,0.04);">
+              <div style="width:38px;height:38px;border-radius:10px;background:rgba(255,71,87,0.15);border:1px solid rgba(255,71,87,0.35);display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-size:10px;color:var(--danger);font-weight:700;flex-shrink:0;">VN</div>
+              <div style="flex:1;">
+                <div style="font-size:12px;font-weight:600;color:var(--text);">Vijay N · Floor TL</div>
+                <div style="font-size:10px;color:var(--danger);margin-top:1px;">10/11 returned · <span style="font-weight:700;">1 missing</span></div>
+                <div style="height:4px;background:rgba(255,255,255,0.07);border-radius:2px;margin-top:5px;overflow:hidden;"><div style="width:91%;height:100%;background:var(--danger);border-radius:2px;"></div></div>
+              </div>
+              <div style="font-size:9px;font-family:'Space Mono',monospace;padding:3px 8px;border-radius:20px;background:rgba(255,71,87,0.15);color:var(--danger);font-weight:700;">ALERT</div>
+            </div>
+            <!-- Dispatch fully done -->
+            <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,0.04);">
+              <div style="width:38px;height:38px;border-radius:10px;background:rgba(0,255,148,0.1);border:1px solid rgba(0,255,148,0.3);display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-size:10px;color:var(--accent2);font-weight:700;flex-shrink:0;">AD</div>
+              <div style="flex:1;">
+                <div style="font-size:12px;font-weight:600;color:var(--text);">Arun D · Dispatch TL</div>
+                <div style="font-size:10px;color:var(--text2);margin-top:1px;">3/3 returned · 18:30</div>
+                <div style="height:4px;background:rgba(255,255,255,0.07);border-radius:2px;margin-top:5px;overflow:hidden;"><div style="width:100%;height:100%;background:var(--accent2);border-radius:2px;"></div></div>
+              </div>
+              <div style="font-size:9px;font-family:'Space Mono',monospace;padding:3px 8px;border-radius:20px;background:rgba(0,255,148,0.12);color:var(--accent2);font-weight:700;">DONE</div>
+            </div>
+          </div>
+
+          <!-- Bottom action -->
+          <div style="padding:10px 14px 12px;border-top:1px solid var(--border);background:var(--surface2);flex-shrink:0;">
+            <div style="background:linear-gradient(135deg,#7C3AED,#A855F7);color:white;border-radius:10px;padding:11px;font-size:12px;font-weight:700;text-align:center;letter-spacing:0.5px;cursor:pointer;">
+              SCAN NEXT DEVICE TO RETURN
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN 02D · RETURN SUCCESS (DC INFRA MANAGER) ══ -->
+  <div class="screen-wrap">
+    <div class="screen-label">Screen 02D</div>
+    <div class="screen-title">Return Confirmed</div>
+    <div class="screen-subtitle">Device Logged Back to Store</div>
+    <div class="role-tag role-infra">IT INFRA MANAGER</div>
+    <div class="phone">
+      <div class="sbar"><span>20:11</span><div class="sbar-icons"></div></div>
+      <div class="scr">
+        <div class="s-success">
+          <div class="suc-ring" style="background:rgba(0,255,148,0.1);border-color:rgba(0,255,148,0.5);box-shadow:0 0 28px rgba(0,255,148,0.2);">✓</div>
+          <div class="suc-title">Return Recorded</div>
+          <div class="suc-sub">HHT-0023 received from Rajesh Kumar<br>Device status → Available</div>
+          <div class="suc-card" style="border-color:rgba(0,255,148,0.2);">
+            <div class="suc-row"><span class="suc-lbl">Doc No</span><span class="suc-val" style="color:var(--accent2);">ZRET2026040800031</span></div>
+            <div class="suc-row"><span class="suc-lbl">HHT Device</span><span class="suc-val" style="color:var(--accent2);">HHT-0023</span></div>
+            <div class="suc-row"><span class="suc-lbl">Returned By</span><span class="suc-val" style="color:var(--accent2);">Rajesh Kumar (TL)</span></div>
+            <div class="suc-row"><span class="suc-lbl">Section</span><span class="suc-val" style="color:var(--accent2);">MSA</span></div>
+            <div class="suc-row"><span class="suc-lbl">Condition</span><span class="suc-val" style="color:var(--accent2);">OK</span></div>
+            <div class="suc-row"><span class="suc-lbl">Return Time</span><span class="suc-val" style="color:var(--accent2);">20:11:08</span></div>
+            <div class="suc-row"><span class="suc-lbl">Received By</span><span class="suc-val" style="color:var(--accent2);">INFRA_MGR_01</span></div>
+          </div>
+          <!-- Progress towards full return -->
+          <div style="width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:10px 12px;">
+            <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text2);margin-bottom:6px;">
+              <span>Today's Return Progress</span>
+              <span style="color:var(--accent2);font-weight:700;">37 / 38</span>
+            </div>
+            <div style="height:6px;background:rgba(255,255,255,0.07);border-radius:3px;overflow:hidden;">
+              <div style="width:97%;height:100%;background:linear-gradient(90deg,var(--accent2),#00BB70);border-radius:3px;"></div>
+            </div>
+            <div style="font-size:9px;color:var(--danger);margin-top:5px;">⚠ 1 device still pending</div>
+          </div>
+          <div class="suc-btn" style="background:rgba(0,255,148,0.1);border-color:rgba(0,255,148,0.3);color:var(--accent2);">Scan Next Device</div>
+          <div class="suc-btn" style="color:var(--text2);">Back to Return Overview</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN 03 · ALLOCATE HHT TO SECTION TL ══ -->
+  <div class="screen-wrap">
+    <div class="screen-label">Screen 03</div>
+    <div class="screen-title">Allocate HHTs<br>to Team Lead</div>
+    <div class="role-tag role-infra">IT INFRA MANAGER</div>
+    <div class="phone">
+      <div class="sbar">
+        <span>08:08</span>
+        <div class="sbar-icons">
+          <svg viewBox="0 0 24 24" fill="currentColor" style="color:var(--accent2)"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg>
+        </div>
+      </div>
+      <div class="scr">
+        <div class="s3">
+          <div class="navbar">
+            <div class="back-btn">‹</div>
+            <div class="nav-title">Allocate HHT to TL</div>
+            <div class="nav-badge">INFRA</div>
+          </div>
+          <div class="alloc-scroll">
+            <div>
+              <div class="fld-lbl">Select Section</div>
+              <div class="fld-sel active">
+                <span class="val">MSA Section</span>
+                <span class="arr">▾</span>
+              </div>
+            </div>
+            <div>
+              <div class="fld-lbl">Team Lead</div>
+              <div class="tl-card">
+                <div class="tl-card-row">
+                  <div class="tl-avatar">RK</div>
+                  <div>
+                    <div class="tl-name">Rajesh Kumar</div>
+                    <div class="tl-id">EMP·TL·0012 · Active</div>
+                  </div>
+                </div>
+                <div class="tl-meta-row">
+                  <div class="tl-meta-chip section">MSA Floor</div>
+                  <div class="tl-meta-chip floor">Ground F</div>
+                  <div class="tl-meta-chip count">18 Staff</div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="fld-lbl">Select Shift</div>
+              <div style="display:flex;gap:7px;">
+                <div style="flex:1;background:rgba(168,85,247,0.12);border:1px solid rgba(168,85,247,0.4);border-radius:9px;padding:8px;text-align:center;font-size:11px;color:var(--purple);font-family:'Space Mono',monospace;font-weight:700;">MO</div>
+                <div style="flex:1;background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:8px;text-align:center;font-size:11px;color:var(--text2);font-family:'Space Mono',monospace;">AF</div>
+                <div style="flex:1;background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:8px;text-align:center;font-size:11px;color:var(--text2);font-family:'Space Mono',monospace;">NT</div>
+              </div>
+            </div>
+            <div>
+              <div class="fld-lbl">No. of HHTs to Allocate</div>
+              <div class="qty-box">
+                <div>
+                  <div style="font-size:9px;color:var(--text2);margin-bottom:2px;">Available: 44</div>
+                  <div class="qty-val">15</div>
+                </div>
+                <div class="qty-btns">
+                  <div class="qty-btn">−</div>
+                  <div class="qty-btn">+</div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="fld-lbl">HHT Device Range (Auto-selected)</div>
+              <div class="avail-chips">
+                <div class="avail-chip sel">HHT-001</div>
+                <div class="avail-chip sel">HHT-002</div>
+                <div class="avail-chip sel">HHT-003</div>
+                <div class="avail-chip sel">HHT-007</div>
+                <div class="avail-chip sel">HHT-009</div>
+                <div class="avail-chip">HHT-011</div>
+                <div class="avail-chip">HHT-012</div>
+                <div class="avail-chip" style="color:var(--text3)">+10 more</div>
+              </div>
+            </div>
+          </div>
+          <div class="alloc-btn">CONFIRM ALLOCATION →</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN 04 · ALLOCATION SUCCESS ══ -->
+  <div class="screen-wrap">
+    <div class="screen-label">Screen 04</div>
+    <div class="screen-title">Allocation<br>Confirmed</div>
+    <div class="role-tag role-infra">IT INFRA MANAGER</div>
+    <div class="phone">
+      <div class="sbar"><span>08:09</span><div class="sbar-icons"></div></div>
+      <div class="scr">
+        <div class="s-success">
+          <div class="suc-ring">✓</div>
+          <div class="suc-title">HHTs Allocated to TL</div>
+          <div class="suc-sub">15 devices assigned to Rajesh Kumar<br>MSA Section · Morning Shift</div>
+          <div class="suc-card">
+            <div class="suc-row"><span class="suc-lbl">Doc No</span><span class="suc-val">ZALLOC20260408002</span></div>
+            <div class="suc-row"><span class="suc-lbl">TL Name</span><span class="suc-val">Rajesh Kumar</span></div>
+            <div class="suc-row"><span class="suc-lbl">Section</span><span class="suc-val">MSA</span></div>
+            <div class="suc-row"><span class="suc-lbl">Shift</span><span class="suc-val">Morning</span></div>
+            <div class="suc-row"><span class="suc-lbl">Devices</span><span class="suc-val">15 × HHT</span></div>
+            <div class="suc-row"><span class="suc-lbl">Time</span><span class="suc-val">08:09:44</span></div>
+            <div class="suc-row"><span class="suc-lbl">Allocated By</span><span class="suc-val">INFRA_MGR_01</span></div>
+          </div>
+          <div class="suc-btn">Allocate to Another TL</div>
+          <div class="suc-btn" style="color:var(--text2);margin-top:6px;">Back to Home</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════ FLOW 02 — TEAM LEAD ══════════════ -->
+<div class="flow-section">
+  <div class="flow-section-label">Flow 02 — Section Team Lead</div>
+</div>
+
+<div class="screens-grid">
+
+  <!-- ══ SCREEN 05 · TL HOME ══ -->
+  <div class="screen-wrap">
+    <div class="screen-label">Screen 05</div>
+    <div class="screen-title">TL Home Dashboard</div>
+    <div class="role-tag role-tl">TEAM LEAD</div>
+    <div class="phone">
+      <div class="sbar">
+        <span>08:15</span>
+        <div class="sbar-icons">
+          <svg viewBox="0 0 24 24" fill="currentColor" style="color:var(--accent2)"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg>
+        </div>
+      </div>
+      <div class="scr">
+        <div class="s-tlhome">
+          <div class="topbar">
+            <div class="topbar-title">HHT · MGT</div>
+            <div class="topbar-user"><span style="color:var(--accent)">TL</span> · Rajesh K</div>
+          </div>
+          <div class="greeting-band" style="background:linear-gradient(135deg,rgba(0,212,255,0.07) 0%,transparent 100%);border-bottom-color:rgba(0,212,255,0.1);">
+            <div class="greet-name">Rajesh Kumar</div>
+            <div class="greet-role" style="color:var(--accent)">TEAM LEAD · MSA SECTION</div>
+            <div class="greet-date">08 Apr 2026 · Morning Shift</div>
+          </div>
+          <div class="alloc-preview">
+            <div class="alloc-preview-dot"></div>
+            <div class="alloc-preview-txt">Allocated by IT Infra:<span class="alloc-preview-val"> 15 HHTs</span> ready to issue</div>
+          </div>
+          <div class="tl-kpi-row">
+            <div class="tl-kpi">
+              <div class="tl-kpi-v" style="color:var(--purple)">15</div>
+              <div class="tl-kpi-l">Allocated</div>
+            </div>
+            <div class="tl-kpi">
+              <div class="tl-kpi-v" style="color:var(--warn)">10</div>
+              <div class="tl-kpi-l">Issued</div>
+            </div>
+            <div class="tl-kpi">
+              <div class="tl-kpi-v" style="color:var(--accent2)">2</div>
+              <div class="tl-kpi-l">Returned</div>
+            </div>
+            <div class="tl-kpi">
+              <div class="tl-kpi-v" style="color:var(--accent)">5</div>
+              <div class="tl-kpi-l">Free</div>
+            </div>
+          </div>
+          <div class="sep">Actions</div>
+          <div class="sp"></div>
+          <div class="act-btn blue-hl">
+            <div class="act-ic b"><svg viewBox="0 0 24 24" fill="none" stroke="#00D4FF" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></div>
+            <div><div class="act-t">Issue HHT to Employee</div><div class="act-d">Assign from your allocated pool</div></div>
+            <div class="act-arrow">›</div>
+          </div>
+          <div class="act-btn green-hl">
+            <div class="act-ic g"><svg viewBox="0 0 24 24" fill="none" stroke="#00FF94" stroke-width="2"><path d="M9 12l2 2 4-4M21 12c0 4.97-4.03 9-9 9S3 16.97 3 12 7.03 3 12 3s9 4.03 9 9z"/></svg></div>
+            <div><div class="act-t">Return HHT</div><div class="act-d">Scan or enter device number</div></div>
+            <div class="act-arrow">›</div>
+          </div>
+          <div class="act-btn">
+            <div class="act-ic r"><svg viewBox="0 0 24 24" fill="none" stroke="#FF4757" stroke-width="2"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg></div>
+            <div><div class="act-t">View Alerts</div><div class="act-d">1 unreturned device alert</div></div>
+            <div class="act-arrow" style="color:var(--danger)">›</div>
+          </div>
+        </div>
+      </div>
+      <div class="bnav">
+        <div class="bnav-item active"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>Home</div>
+        <div class="bnav-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z"/></svg>Status</div>
+        <div class="bnav-item active-warn notif-dot" style="--notif-count:1"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>Alerts</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════ ALERTS SCREENS ══════════════ -->
+<div class="flow-section">
+  <div class="flow-section-label">Alert Centre — All Roles</div>
+</div>
+
+<div class="screens-grid">
+
+  <!-- ══ SCREEN 06 · ALERTS — CRITICAL TAB ══ -->
+  <div class="screen-wrap">
+    <div class="screen-label">Screen 06</div>
+    <div class="screen-title">Alerts Centre</div>
+    <div class="screen-subtitle">Critical · Unreturned Devices</div>
+    <div class="phone">
+      <div class="sbar">
+        <span>20:12</span>
+        <div class="sbar-icons">
+          <svg viewBox="0 0 24 24" fill="currentColor" style="color:var(--warn)"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg>
+        </div>
+      </div>
+      <div class="scr">
+        <div class="s-alerts">
+          <div class="topbar">
+            <div class="topbar-title">🔔 Alert Centre</div>
+            <div class="topbar-user">08 Apr 2026</div>
+          </div>
+          <div class="alert-summary-bar">
+            <div class="asb-item">
+              <div class="asb-val" style="color:var(--danger)">3</div>
+              <div class="asb-lbl">Critical</div>
+            </div>
+            <div class="asb-item">
+              <div class="asb-val" style="color:var(--warn)">4</div>
+              <div class="asb-lbl">Warning</div>
+            </div>
+            <div class="asb-item">
+              <div class="asb-val" style="color:var(--accent)">2</div>
+              <div class="asb-lbl">Info</div>
+            </div>
+            <div class="asb-item">
+              <div class="asb-val" style="color:var(--accent2)">6</div>
+              <div class="asb-lbl">Resolved</div>
+            </div>
+          </div>
+          <div class="alerts-tabs">
+            <div class="atab active">CRITICAL<span class="abadge">3</span></div>
+            <div class="atab">WARN<span class="abadge warn">4</span></div>
+            <div class="atab">INFO<span class="abadge ok">2</span></div>
+            <div class="atab">DONE</div>
+          </div>
+          <div class="alert-list">
+            <!-- Alert 1 -->
+            <div class="alert-item">
+              <div class="alert-icon-wrap crit">🚨</div>
+              <div class="alert-body">
+                <div class="alert-title">HHT-0019 Not Returned</div>
+                <div class="alert-meta">Issued to <span>Ramesh G</span> · MSA · 09:00 AM</div>
+                <div class="alert-meta">Overdue by <span style="color:var(--danger);font-weight:700;">11h 12m</span></div>
+                <div style="display:flex;justify-content:space-between;margin-top:3px;">
+                  <div class="alert-time">20:12 · Auto Alert</div>
+                  <div style="font-size:9px;color:var(--danger);font-family:'Space Mono',monospace;">CRITICAL</div>
+                </div>
+                <div class="alert-actions">
+                  <div class="alert-act-btn red">Mark Missing</div>
+                  <div class="alert-act-btn grey">Contact TL</div>
+                  <div class="alert-act-btn grey">Dismiss</div>
+                </div>
+              </div>
+            </div>
+            <!-- Alert 2 -->
+            <div class="alert-item">
+              <div class="alert-icon-wrap crit">🚨</div>
+              <div class="alert-body">
+                <div class="alert-title">HHT-0031 Not Returned</div>
+                <div class="alert-meta">Issued to <span>Kavitha S</span> · Floor · 08:40 AM</div>
+                <div class="alert-meta">Overdue by <span style="color:var(--danger);font-weight:700;">11h 32m</span></div>
+                <div style="display:flex;justify-content:space-between;margin-top:3px;">
+                  <div class="alert-time">20:12 · Auto Alert</div>
+                  <div style="font-size:9px;color:var(--danger);font-family:'Space Mono',monospace;">CRITICAL</div>
+                </div>
+                <div class="alert-actions">
+                  <div class="alert-act-btn red">Mark Missing</div>
+                  <div class="alert-act-btn grey">Contact TL</div>
+                  <div class="alert-act-btn grey">Dismiss</div>
+                </div>
+              </div>
+            </div>
+            <!-- Alert 3 -->
+            <div class="alert-item">
+              <div class="alert-icon-wrap crit">⛔</div>
+              <div class="alert-body">
+                <div class="alert-title">HHT-0042 — Damaged</div>
+                <div class="alert-meta">Reported by <span>TL Floor Section</span></div>
+                <div class="alert-meta">Screen cracked — sent for repair</div>
+                <div style="display:flex;justify-content:space-between;margin-top:3px;">
+                  <div class="alert-time">17:45 · TL Report</div>
+                  <div style="font-size:9px;color:var(--danger);font-family:'Space Mono',monospace;">CRITICAL</div>
+                </div>
+                <div class="alert-actions">
+                  <div class="alert-act-btn red">Mark Repair</div>
+                  <div class="alert-act-btn grey">View Detail</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="bnav">
+        <div class="bnav-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>Home</div>
+        <div class="bnav-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z"/></svg>Status</div>
+        <div class="bnav-item active-warn notif-dot"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>Alerts</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN 07 · ALERTS — WARNINGS TAB ══ -->
+  <div class="screen-wrap">
+    <div class="screen-label">Screen 07</div>
+    <div class="screen-title">Alerts Centre</div>
+    <div class="screen-subtitle">Warnings · Late Returns & Device Health</div>
+    <div class="phone">
+      <div class="sbar">
+        <span>20:12</span>
+        <div class="sbar-icons">
+          <svg viewBox="0 0 24 24" fill="currentColor" style="color:var(--warn)"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg>
+        </div>
+      </div>
+      <div class="scr">
+        <div class="s-alerts">
+          <div class="topbar">
+            <div class="topbar-title">🔔 Alert Centre</div>
+            <div class="topbar-user">08 Apr 2026</div>
+          </div>
+          <div class="alert-summary-bar">
+            <div class="asb-item"><div class="asb-val" style="color:var(--danger)">3</div><div class="asb-lbl">Critical</div></div>
+            <div class="asb-item"><div class="asb-val" style="color:var(--warn)">4</div><div class="asb-lbl">Warning</div></div>
+            <div class="asb-item"><div class="asb-val" style="color:var(--accent)">2</div><div class="asb-lbl">Info</div></div>
+            <div class="asb-item"><div class="asb-val" style="color:var(--accent2)">6</div><div class="asb-lbl">Resolved</div></div>
+          </div>
+          <div class="alerts-tabs">
+            <div class="atab">CRITICAL<span class="abadge">3</span></div>
+            <div class="atab active" style="color:var(--warn)">WARN<span class="abadge warn">4</span></div>
+            <div class="atab">INFO<span class="abadge ok">2</span></div>
+            <div class="atab">DONE</div>
+          </div>
+          <div class="alerts-tabs" style="border:none;padding:0;background:transparent;">
+            <div style="width:25%;height:2px;background:transparent;"></div>
+            <div style="width:25%;height:2px;background:var(--warn);margin-top:-1px;border-radius:2px 2px 0 0;"></div>
+          </div>
+          <div class="alert-list">
+            <div class="alert-item">
+              <div class="alert-icon-wrap warn">⚠️</div>
+              <div class="alert-body">
+                <div class="alert-title">Late Return — 3 Devices (MSA)</div>
+                <div class="alert-meta">HHT-023, HHT-031, HHT-044 still out</div>
+                <div class="alert-meta">Expected return by <span style="color:var(--warn)">20:00</span></div>
+                <div style="display:flex;justify-content:space-between;margin-top:3px;">
+                  <div class="alert-time">20:00 · System</div>
+                  <div style="font-size:9px;color:var(--warn);font-family:'Space Mono',monospace;">WARNING</div>
+                </div>
+                <div class="alert-actions">
+                  <div class="alert-act-btn warn">Remind TL</div>
+                  <div class="alert-act-btn grey">Snooze 30m</div>
+                </div>
+              </div>
+            </div>
+            <div class="alert-item">
+              <div class="alert-icon-wrap warn">🔋</div>
+              <div class="alert-body">
+                <div class="alert-title">Low Battery — HHT-0009</div>
+                <div class="alert-meta">Battery at <span style="color:var(--warn);font-weight:700;">8%</span> · Floor Section</div>
+                <div class="alert-meta">Currently issued to Mohan Das</div>
+                <div style="display:flex;justify-content:space-between;margin-top:3px;">
+                  <div class="alert-time">19:30 · Device Auto</div>
+                  <div style="font-size:9px;color:var(--warn);font-family:'Space Mono',monospace;">WARNING</div>
+                </div>
+                <div class="alert-actions">
+                  <div class="alert-act-btn warn">Swap Device</div>
+                  <div class="alert-act-btn grey">Dismiss</div>
+                </div>
+              </div>
+            </div>
+            <div class="alert-item">
+              <div class="alert-icon-wrap warn">📶</div>
+              <div class="alert-body">
+                <div class="alert-title">Offline Sync Pending — App</div>
+                <div class="alert-meta"><span>2 transactions</span> queued offline</div>
+                <div class="alert-meta">Will sync on reconnection</div>
+                <div style="display:flex;justify-content:space-between;margin-top:3px;">
+                  <div class="alert-time">18:55 · System</div>
+                  <div style="font-size:9px;color:var(--warn);font-family:'Space Mono',monospace;">WARNING</div>
+                </div>
+                <div class="alert-actions">
+                  <div class="alert-act-btn warn">Force Sync</div>
+                  <div class="alert-act-btn grey">View Queue</div>
+                </div>
+              </div>
+            </div>
+            <div class="alert-item">
+              <div class="alert-icon-wrap warn">🔧</div>
+              <div class="alert-body">
+                <div class="alert-title">HHT-0002 Under Repair</div>
+                <div class="alert-meta">In repair since <span>06 Apr 2026</span></div>
+                <div class="alert-meta">Expected return: 10 Apr 2026</div>
+                <div style="display:flex;justify-content:space-between;margin-top:3px;">
+                  <div class="alert-time">08:00 · IT Infra</div>
+                  <div style="font-size:9px;color:var(--warn);font-family:'Space Mono',monospace;">WARNING</div>
+                </div>
+                <div class="alert-actions">
+                  <div class="alert-act-btn grey">Update Status</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="bnav">
+        <div class="bnav-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>Home</div>
+        <div class="bnav-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z"/></svg>Status</div>
+        <div class="bnav-item active-warn notif-dot"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>Alerts</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN 08 · ALERTS — INFO + RESOLVED ══ -->
+  <div class="screen-wrap">
+    <div class="screen-label">Screen 08</div>
+    <div class="screen-title">Alerts Centre</div>
+    <div class="screen-subtitle">Info & Resolved Notifications</div>
+    <div class="phone">
+      <div class="sbar">
+        <span>20:12</span>
+        <div class="sbar-icons">
+          <svg viewBox="0 0 24 24" fill="currentColor" style="color:var(--accent2)"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg>
+        </div>
+      </div>
+      <div class="scr">
+        <div class="s-alerts">
+          <div class="topbar">
+            <div class="topbar-title">🔔 Alert Centre</div>
+            <div class="topbar-user">08 Apr 2026</div>
+          </div>
+          <div class="alert-summary-bar">
+            <div class="asb-item"><div class="asb-val" style="color:var(--danger)">3</div><div class="asb-lbl">Critical</div></div>
+            <div class="asb-item"><div class="asb-val" style="color:var(--warn)">4</div><div class="asb-lbl">Warning</div></div>
+            <div class="asb-item"><div class="asb-val" style="color:var(--accent)">2</div><div class="asb-lbl">Info</div></div>
+            <div class="asb-item"><div class="asb-val" style="color:var(--accent2)">6</div><div class="asb-lbl">Resolved</div></div>
+          </div>
+          <div class="alerts-tabs">
+            <div class="atab">CRITICAL<span class="abadge">3</span></div>
+            <div class="atab">WARN<span class="abadge warn">4</span></div>
+            <div class="atab active" style="color:var(--accent)">INFO<span class="abadge ok">2</span></div>
+            <div class="atab">DONE</div>
+          </div>
+          <div class="alert-list">
+            <div class="sep" style="font-size:8px;">INFO</div>
+            <div class="alert-item">
+              <div class="alert-icon-wrap info">ℹ️</div>
+              <div class="alert-body">
+                <div class="alert-title">New HHT Pool Allocated</div>
+                <div class="alert-meta">IT Infra allocated <span>15 HHTs</span> to your section</div>
+                <div class="alert-meta">Ready for morning shift issue</div>
+                <div style="display:flex;justify-content:space-between;margin-top:3px;">
+                  <div class="alert-time">08:09 · IT Infra</div>
+                  <div style="font-size:9px;color:var(--accent);font-family:'Space Mono',monospace;">INFO</div>
+                </div>
+                <div class="alert-actions">
+                  <div class="alert-act-btn grn">View Pool</div>
+                  <div class="alert-act-btn grey">Dismiss</div>
+                </div>
+              </div>
+            </div>
+            <div class="alert-item">
+              <div class="alert-icon-wrap info">📊</div>
+              <div class="alert-body">
+                <div class="alert-title">Daily Report Generated</div>
+                <div class="alert-meta">SAP audit report for <span>07 Apr</span> ready</div>
+                <div class="alert-meta">38 transactions · 100% return rate</div>
+                <div style="display:flex;justify-content:space-between;margin-top:3px;">
+                  <div class="alert-time">00:05 · System</div>
+                  <div style="font-size:9px;color:var(--accent);font-family:'Space Mono',monospace;">INFO</div>
+                </div>
+                <div class="alert-actions">
+                  <div class="alert-act-btn grn">View Report</div>
+                </div>
+              </div>
+            </div>
+            <div class="sep" style="font-size:8px;">RESOLVED TODAY</div>
+            <div class="alert-item" style="opacity:0.55;">
+              <div class="alert-icon-wrap ok">✅</div>
+              <div class="alert-body">
+                <div class="alert-title" style="color:var(--text2)">HHT-0011 — Returned (Late)</div>
+                <div class="alert-meta">Ramesh D · Floor · Returned 19:48</div>
+                <div class="alert-time">19:48 · Resolved</div>
+              </div>
+            </div>
+            <div class="alert-item" style="opacity:0.55;">
+              <div class="alert-icon-wrap ok">✅</div>
+              <div class="alert-body">
+                <div class="alert-title" style="color:var(--text2)">HHT-0007 Sync Completed</div>
+                <div class="alert-meta">3 offline transactions synced to SAP</div>
+                <div class="alert-time">14:22 · Resolved</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="bnav">
+        <div class="bnav-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>Home</div>
+        <div class="bnav-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z"/></svg>Status</div>
+        <div class="bnav-item active"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>Alerts</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

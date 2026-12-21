@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="horizontal" android:gravity="center_vertical"
+    android:padding="10dp" android:paddingHorizontal="14dp"
+    android:background="@color/bg_surface">
+    <LinearLayout android:id="@+id/tvDeviceNo"
+        android:layout_width="48dp" android:layout_height="48dp"
+        android:background="@drawable/bg_badge_issued" android:gravity="center"
+        android:layout_marginEnd="10dp">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:id="@+id/tvDeviceLabel"
+            android:text="HHT\n0023" android:textSize="9sp" android:fontFamily="@font/space_mono"
+            android:textColor="@color/accent_warn" android:textStyle="bold" android:gravity="center"/>
+    </LinearLayout>
+    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+        <TextView android:id="@+id/tvEmpName" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Suresh Kumar" android:textSize="12sp" android:textStyle="bold" android:textColor="@color/text_primary"/>
+        <TextView android:id="@+id/tvIssueTime" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Issued 08:25 · EMP1042" android:textSize="10sp" android:textColor="@color/text_secondary" android:layout_marginTop="2dp"/>
+    </LinearLayout>
+    <TextView android:id="@+id/tvStatus"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="ISSUED" android:textSize="9sp" android:fontFamily="@font/space_mono" android:textStyle="bold"
+        android:textColor="@color/accent_warn" android:background="@drawable/bg_badge_issued"
+        android:paddingHorizontal="8dp" android:paddingVertical="3dp"/>
+    <!-- Divider at bottom -->
+    <View android:layout_width="match_parent" android:layout_height="1dp"
+        android:background="@color/border_cyan" android:layout_gravity="bottom"/>
+</LinearLayout>

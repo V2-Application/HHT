@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/bg_primary">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:padding="14dp" android:paddingTop="40dp" android:background="@drawable/bg_topbar">
+        <ImageView android:id="@+id/btnBack" android:layout_width="28dp" android:layout_height="28dp"
+            android:src="@drawable/ic_back" android:background="@drawable/bg_kpi_tile"
+            android:padding="4dp" android:layout_marginEnd="10dp" android:clickable="true" android:focusable="true"/>
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:text="Return HHT from TL" android:textSize="13sp" android:textStyle="bold" android:textColor="@color/text_primary"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="END OF SHIFT" android:textSize="9sp" android:fontFamily="@font/space_mono"
+            android:textColor="@color/accent_green" android:background="@drawable/bg_badge_returned"
+            android:paddingHorizontal="10dp" android:paddingVertical="4dp"/>
+    </LinearLayout>
+
+    <!-- KPI strip -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:padding="10dp"
+        android:background="@color/bg_surface2">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:orientation="vertical" android:gravity="center"
+            android:background="@drawable/bg_badge_issued" android:padding="8dp" android:layout_marginEnd="7dp">
+            <TextView android:id="@+id/tvIssuedCount" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="38" android:fontFamily="@font/space_mono" android:textSize="18sp"
+                android:textStyle="bold" android:textColor="@color/accent_warn"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="ISSUED" style="@style/Text.KpiLabel"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:orientation="vertical" android:gravity="center"
+            android:background="@drawable/bg_badge_returned" android:padding="8dp" android:layout_marginEnd="7dp">
+            <TextView android:id="@+id/tvReturnedCount" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="36" android:fontFamily="@font/space_mono" android:textSize="18sp"
+                android:textStyle="bold" android:textColor="@color/accent_green"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="RETURNED" style="@style/Text.KpiLabel"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:orientation="vertical" android:gravity="center"
+            android:background="@drawable/bg_badge_missing" android:padding="8dp">
+            <TextView android:id="@+id/tvPendingCount" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="2" android:fontFamily="@font/space_mono" android:textSize="18sp"
+                android:textStyle="bold" android:textColor="@color/accent_danger"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="PENDING" style="@style/Text.KpiLabel"/>
+        </LinearLayout>
+    </LinearLayout>
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="14dp">
+
+            <!-- Scan zone -->
+            <LinearLayout android:id="@+id/btnScan"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:gravity="center"
+                android:background="@drawable/bg_scan_zone" android:padding="20dp"
+                android:layout_marginBottom="12dp" android:clickable="true" android:focusable="true">
+                <ImageView android:layout_width="44dp" android:layout_height="44dp"
+                    android:src="@drawable/ic_scan"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Scan HHT Barcode / QR" android:textSize="13sp"
+                    android:textStyle="bold" android:textColor="@color/text_primary" android:layout_marginTop="8dp"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Point camera at device or enter number below"
+                    android:textSize="10sp" android:textColor="@color/text_secondary"
+                    android:gravity="center" android:layout_marginTop="4dp"/>
+            </LinearLayout>
+
+            <!-- Manual entry -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="OR ENTER HHT NUMBER" style="@style/Text.Label.Green" android:layout_marginBottom="6dp"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:layout_marginBottom="12dp">
+                <EditText android:id="@+id/etDeviceNo"
+                    android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1"
+                    android:background="@drawable/bg_input_active"
+                    android:textColor="@color/text_primary" android:textSize="13sp"
+                    android:textStyle="bold" android:padding="12dp"
+                    android:hint="HHT-XXXX" android:textColorHint="@color/text_tertiary"
+                    android:textCursorDrawable="@null" android:inputType="text" android:singleLine="true"
+                    android:layout_marginEnd="8dp"/>
+                <Button android:id="@+id/btnLookup"
+                    android:layout_width="wrap_content" android:layout_height="48dp"
+                    android:text="FIND" android:textSize="11sp" android:fontFamily="@font/space_mono"
+                    android:textColor="@color/black" android:background="@drawable/btn_primary_green"
+                    android:paddingHorizontal="14dp"/>
+            </LinearLayout>
+            <TextView android:id="@+id/tvFoundBadge"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="✓ Found" android:textSize="11sp"
+                android:textColor="@color/accent_green" android:visibility="gone"
+                android:layout_marginBottom="10dp"/>
+
+            <!-- Device info card -->
+            <LinearLayout android:id="@+id/cardDeviceInfo"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:background="@drawable/bg_card_action_green"
+                android:padding="12dp" android:visibility="gone" android:layout_marginBottom="12dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="DEVICE INFO — AUTO FETCHED" style="@style/Text.Label.Green" android:layout_marginBottom="8dp"/>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="10dp">
+                    <TextView android:id="@+id/tvTlAvatar"
+                        android:layout_width="38dp" android:layout_height="38dp" android:gravity="center"
+                        android:textSize="10sp" android:fontFamily="@font/space_mono"
+                        android:textColor="@color/accent_purple" android:textStyle="bold"
+                        android:background="@drawable/bg_badge_purple" android:layout_marginEnd="10dp" android:text="RK"/>
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:id="@+id/tvTlName" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Rajesh Kumar" android:textSize="13sp" android:textStyle="bold" android:textColor="@color/text_primary"/>
+                        <TextView android:id="@+id/tvTlId" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="TL · MSA" android:textSize="10sp" android:textColor="@color/text_secondary"
+                            android:fontFamily="@font/space_mono"/>
+                    </LinearLayout>
+                </LinearLayout>
+                <TextView android:id="@+id/tvHhtNo" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="HHT-0023" android:textSize="13sp" android:textStyle="bold" android:textColor="@color/text_primary"/>
+
+                <!-- Condition row -->
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="DEVICE CONDITION" style="@style/Text.Label.Purple" android:layout_marginTop="12dp" android:layout_marginBottom="8dp"/>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                    <Button android:id="@+id/btnOk" android:layout_width="0dp" android:layout_height="36dp"
+                        android:layout_weight="1" android:text="OK" android:tag="OK"
+                        style="@style/Btn.Condition" android:layout_marginEnd="6dp"/>
+                    <Button android:id="@+id/btnFaulty" android:layout_width="0dp" android:layout_height="36dp"
+                        android:layout_weight="1" android:text="FAULTY" android:tag="FAULTY"
+                        style="@style/Btn.Condition" android:layout_marginEnd="6dp"/>
+                    <Button android:id="@+id/btnRepair" android:layout_width="0dp" android:layout_height="36dp"
+                        android:layout_weight="1" android:text="REPAIR" android:tag="REPAIR"
+                        style="@style/Btn.Condition"/>
+                </LinearLayout>
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+
+    <ProgressBar android:id="@+id/progressBar" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_gravity="center" android:visibility="gone" android:indeterminateTint="@color/accent_green"/>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="14dp">
+        <Button android:id="@+id/btnViewOverview"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="VIEW RETURN OVERVIEW" android:textSize="11sp" android:fontFamily="@font/space_mono"
+            android:textColor="@color/accent_purple" android:background="@drawable/bg_card_action_purple"
+            android:padding="12dp" android:layout_marginBottom="8dp"/>
+        <Button android:id="@+id/btnConfirmReturn"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/btn_confirm_return" style="@style/Btn.Primary.Green"/>
+    </LinearLayout>
+
+</LinearLayout>

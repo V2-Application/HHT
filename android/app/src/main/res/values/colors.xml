@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Background layers -->
+    <color name="bg_primary">#080C18</color>
+    <color name="bg_surface">#0F1624</color>
+    <color name="bg_surface2">#161F30</color>
+    <color name="bg_surface3">#1E2A40</color>
+    <color name="bg_card">#111827</color>
+
+    <!-- Brand accents -->
+    <color name="accent_cyan">#00D4FF</color>
+    <color name="accent_green">#00FF94</color>
+    <color name="accent_purple">#A855F7</color>
+    <color name="accent_purple_dark">#7C3AED</color>
+    <color name="accent_warn">#FFB800</color>
+    <color name="accent_danger">#FF4757</color>
+
+    <!-- Text -->
+    <color name="text_primary">#E8EDF5</color>
+    <color name="text_secondary">#7A8BA8</color>
+    <color name="text_tertiary">#3D4E66</color>
+    <color name="text_white">#FFFFFF</color>
+
+    <!-- Borders -->
+    <color name="border_cyan">#1F3345</color>
+    <color name="border_purple">#3D1F5C</color>
+    <color name="border_green">#0D3D28</color>
+    <color name="border_warn">#4A3800</color>
+    <color name="border_danger">#4A1520</color>
+
+    <!-- Status chips -->
+    <color name="chip_issued_bg">#2A2200</color>
+    <color name="chip_issued_text">#FFB800</color>
+    <color name="chip_returned_bg">#002A1A</color>
+    <color name="chip_returned_text">#00FF94</color>
+    <color name="chip_missing_bg">#2A0A0F</color>
+    <color name="chip_missing_text">#FF4757</color>
+    <color name="chip_purple_bg">#2A1040</color>
+
+    <!-- Gradients (used as shape backgrounds) -->
+    <color name="grad_purple_start">#7C3AED</color>
+    <color name="grad_purple_end">#A855F7</color>
+    <color name="grad_cyan_start">#00D4FF</color>
+    <color name="grad_cyan_end">#0099BB</color>
+    <color name="grad_green_start">#0AAA6A</color>
+    <color name="grad_green_end">#00FF94</color>
+
+    <!-- Transparent overlays -->
+    <color name="overlay_purple">#1AA855F7</color>
+    <color name="overlay_cyan">#1A00D4FF</color>
+    <color name="overlay_green">#1A00FF94</color>
+    <color name="overlay_warn">#1AFFB800</color>
+    <color name="overlay_danger">#1AFF4757</color>
+
+    <!-- Navigation -->
+    <color name="nav_active_infra">#A855F7</color>
+    <color name="nav_active_tl">#00D4FF</color>
+    <color name="nav_inactive">#3D4E66</color>
+
+    <!-- System / Material required -->
+    <color name="black">#000000</color>
+    <color name="white">#FFFFFF</color>
+    <color name="transparent">#00000000</color>
+</resources>

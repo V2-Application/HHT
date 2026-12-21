@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_primary"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:padding="24dp"
+        android:paddingTop="60dp">
+
+        <!-- Role badge (top) -->
+        <TextView
+            android:id="@+id/tvRoleBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="IT INFRA MANAGER"
+            android:textSize="10sp"
+            android:letterSpacing="0.2"
+            android:textAllCaps="true"
+            android:fontFamily="@font/space_mono"
+            android:textColor="@color/accent_purple"
+            android:background="@drawable/bg_role_badge_purple"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="6dp"
+            android:layout_marginBottom="32dp"/>
+
+        <!-- Logo icon -->
+        <FrameLayout
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:layout_marginBottom="14dp">
+            <ImageView
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:background="@drawable/bg_login_logo_purple"
+                android:src="@drawable/ic_hht_logo"
+                android:padding="16dp"
+                android:scaleType="fitCenter"/>
+        </FrameLayout>
+
+        <!-- App name -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="HHT · MGT"
+            style="@style/Text.AppName"
+            android:layout_marginBottom="4dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/app_tagline"
+            android:textSize="10sp"
+            android:textColor="@color/text_secondary"
+            android:layout_marginBottom="28dp"/>
+
+        <!-- Divider -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="16dp">
+            <View android:layout_width="0dp" android:layout_height="1dp"
+                android:layout_weight="1" android:background="@color/border_cyan"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="SAP AUTH" android:textSize="9sp" android:fontFamily="@font/space_mono"
+                android:textColor="@color/text_tertiary" android:letterSpacing="0.1"
+                android:paddingHorizontal="10dp"/>
+            <View android:layout_width="0dp" android:layout_height="1dp"
+                android:layout_weight="1" android:background="@color/border_cyan"/>
+        </LinearLayout>
+
+        <!-- Username field -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_input_field"
+            android:padding="12dp"
+            android:layout_marginBottom="10dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="SAP USER ID" style="@style/Text.Label"
+                android:layout_marginBottom="4dp"/>
+            <EditText android:id="@+id/etUsername"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textColor="@color/text_primary" android:textSize="13sp"
+                android:background="@null" android:padding="0dp"
+                android:hint="@string/hint_username" android:textColorHint="@color/text_tertiary"
+                android:inputType="text" android:singleLine="true"
+                android:textCursorDrawable="@null"/>
+        </LinearLayout>
+
+        <!-- Password field -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_input_field"
+            android:padding="12dp"
+            android:layout_marginBottom="10dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="PASSWORD" style="@style/Text.Label"
+                android:layout_marginBottom="4dp"/>
+            <EditText android:id="@+id/etPassword"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textColor="@color/text_primary" android:textSize="13sp"
+                android:background="@null" android:padding="0dp"
+                android:hint="@string/hint_password" android:textColorHint="@color/text_tertiary"
+                android:inputType="textPassword" android:singleLine="true"
+                android:textCursorDrawable="@null"/>
+        </LinearLayout>
+
+        <!-- Role selector -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_card_action_purple"
+            android:padding="12dp"
+            android:layout_marginBottom="16dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="LOGIN ROLE" style="@style/Text.Label.Purple"
+                android:layout_marginBottom="4dp"/>
+            <Spinner android:id="@+id/spinnerRole"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:background="@null"
+                android:textSize="12sp"/>
+        </LinearLayout>
+
+        <!-- Sign in button -->
+        <Button android:id="@+id/btnLogin"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/btn_sign_in"
+            style="@style/Btn.Primary.Purple"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- Progress bar -->
+        <ProgressBar android:id="@+id/progressBar"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:visibility="gone"
+            android:indeterminateTint="@color/accent_purple"/>
+
+        <!-- Version -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="@string/version_info"
+            android:textSize="9sp" android:fontFamily="@font/space_mono"
+            android:textColor="@color/text_tertiary"
+            android:layout_marginTop="16dp"/>
+
+    </LinearLayout>
+</ScrollView>

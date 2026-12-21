@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/bg_primary">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:padding="14dp" android:paddingTop="40dp" android:background="@drawable/bg_topbar">
+        <ImageView android:id="@+id/btnBack" android:layout_width="28dp" android:layout_height="28dp"
+            android:src="@drawable/ic_back" android:background="@drawable/bg_kpi_tile"
+            android:padding="4dp" android:layout_marginEnd="10dp" android:clickable="true" android:focusable="true"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Return HHT Device" android:textSize="14sp" android:textStyle="bold" android:textColor="@color/text_primary"/>
+    </LinearLayout>
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="14dp">
+            <!-- Scan zone -->
+            <LinearLayout android:id="@+id/btnScan"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:gravity="center"
+                android:background="@drawable/bg_scan_zone" android:padding="20dp"
+                android:layout_marginBottom="14dp" android:clickable="true" android:focusable="true">
+                <ImageView android:layout_width="44dp" android:layout_height="44dp" android:src="@drawable/ic_scan"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Scan HHT Barcode" android:textSize="13sp"
+                    android:textStyle="bold" android:textColor="@color/text_primary" android:layout_marginTop="8dp"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Point camera at device barcode or enter number manually below"
+                    android:textSize="10sp" android:textColor="@color/text_secondary"
+                    android:gravity="center" android:layout_marginTop="4dp"/>
+            </LinearLayout>
+            <!-- Manual -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="OR ENTER HHT NUMBER" style="@style/Text.Label" android:layout_marginBottom="6dp"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="48dp"
+                android:orientation="horizontal" android:background="@drawable/bg_input_active"
+                android:gravity="center_vertical" android:paddingHorizontal="12dp" android:layout_marginBottom="12dp">
+                <EditText android:id="@+id/etDeviceNo"
+                    android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+                    android:background="@null" android:textColor="@color/text_primary" android:textSize="13sp"
+                    android:textStyle="bold" android:hint="HHT-XXXX" android:textColorHint="@color/text_tertiary"
+                    android:inputType="text" android:singleLine="true" android:textCursorDrawable="@null"/>
+                <TextView android:id="@+id/tvFoundBadge"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="✓" android:textSize="16sp" android:textColor="@color/accent_green" android:visibility="gone"/>
+            </LinearLayout>
+            <Button android:id="@+id/btnLookup"
+                android:layout_width="match_parent" android:layout_height="40dp"
+                android:text="FIND DEVICE" android:textSize="11sp" android:fontFamily="@font/space_mono"
+                android:textColor="@color/black" android:background="@drawable/btn_primary_cyan"
+                android:layout_marginBottom="14dp"/>
+            <!-- Device card -->
+            <LinearLayout android:id="@+id/cardDeviceInfo"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:background="@drawable/bg_card_action_cyan"
+                android:padding="12dp" android:visibility="gone">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="10dp">
+                    <TextView android:id="@+id/tvEmpAvatar"
+                        android:layout_width="40dp" android:layout_height="40dp" android:gravity="center"
+                        android:textSize="11sp" android:fontFamily="@font/space_mono"
+                        android:textColor="@color/accent_cyan" android:textStyle="bold"
+                        android:background="@drawable/bg_card_action_cyan" android:layout_marginEnd="10dp" android:text="SK"/>
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:id="@+id/tvEmpName" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Suresh Kumar" android:textSize="14sp" android:textStyle="bold" android:textColor="@color/text_primary"/>
+                        <TextView android:id="@+id/tvEmpCode" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="EMP1042 · MSA Section" android:textSize="10sp" android:textColor="@color/text_secondary"
+                            android:fontFamily="@font/space_mono"/>
+                    </LinearLayout>
+                </LinearLayout>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingVertical="6dp">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Issued Time" android:textSize="11sp" android:textColor="@color/text_secondary"/>
+                    <TextView android:id="@+id/tvIssueTime" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="08:25 AM" android:textSize="11sp" android:textColor="@color/text_primary" android:textStyle="bold"/>
+                </LinearLayout>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingVertical="6dp">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Duration" android:textSize="11sp" android:textColor="@color/text_secondary"/>
+                    <TextView android:id="@+id/tvDuration" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="10h 17m" android:textSize="10sp" android:textColor="@color/accent_warn"
+                        android:background="@drawable/bg_badge_issued" android:paddingHorizontal="8dp" android:paddingVertical="3dp"
+                        android:fontFamily="@font/space_mono" android:textStyle="bold"/>
+                </LinearLayout>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingVertical="6dp">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Shift" android:textSize="11sp" android:textColor="@color/text_secondary"/>
+                    <TextView android:id="@+id/tvShift" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Morning" android:textSize="11sp" android:textColor="@color/text_primary" android:textStyle="bold"/>
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+    <ProgressBar android:id="@+id/progressBar" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:visibility="gone" android:indeterminateTint="@color/accent_green"/>
+    <Button android:id="@+id/btnConfirmReturn"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="@string/btn_confirm_return" style="@style/Btn.Primary.Green" android:margin="14dp"/>
+</LinearLayout>

@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_primary">
+
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/swipeRefresh"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <ScrollView android:layout_width="match_parent" android:layout_height="match_parent"
+            android:fillViewport="true">
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- Top Bar -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:padding="14dp"
+                    android:paddingTop="40dp"
+                    android:background="@drawable/bg_topbar"
+                    android:gravity="center_vertical">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:text="HHT · MGT"
+                        style="@style/Text.AppName"/>
+                    <!-- Sync badge -->
+                    <TextView android:id="@+id/syncBadge"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="0" android:textSize="9sp" android:fontFamily="@font/space_mono"
+                        android:textColor="@color/accent_warn"
+                        android:background="@drawable/bg_badge_issued"
+                        android:paddingHorizontal="8dp" android:paddingVertical="3dp"
+                        android:visibility="gone" android:layout_marginEnd="8dp"/>
+                    <TextView android:id="@+id/tvTopUser"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="IT INFRA · Venkat R" android:textSize="10sp"
+                        android:textColor="@color/text_secondary"/>
+                </LinearLayout>
+
+                <!-- Greeting band -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="14dp"
+                    android:background="@drawable/bg_greeting_band">
+                    <TextView android:id="@+id/tvUserName"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Venkataraman R" android:textSize="16sp"
+                        android:textStyle="bold" android:textColor="@color/text_primary"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="DC IT INFRA MANAGER" style="@style/Text.Label.Purple"
+                        android:layout_marginTop="2dp"/>
+                    <TextView android:id="@+id/tvDate"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="08 Apr 2026 · Morning Shift"
+                        android:textSize="10sp" android:textColor="@color/text_secondary"
+                        android:layout_marginTop="2dp"/>
+                </LinearLayout>
+
+                <!-- KPI tiles row -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:padding="14dp" android:paddingBottom="8dp">
+
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical"
+                        android:background="@drawable/bg_kpi_tile" android:padding="10dp"
+                        android:gravity="center" android:layout_marginEnd="6dp">
+                        <TextView android:id="@+id/tvTotalHhts"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="48" style="@style/Text.KpiValue" android:textSize="20sp"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="TOTAL HHTs" style="@style/Text.KpiLabel"/>
+                    </LinearLayout>
+
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical"
+                        android:background="@drawable/bg_kpi_tile" android:padding="10dp"
+                        android:gravity="center" android:layout_marginEnd="6dp">
+                        <TextView android:id="@+id/tvAvailable"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="44" style="@style/Text.KpiValue" android:textSize="20sp"
+                            android:textColor="@color/accent_green"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="AVAILABLE" style="@style/Text.KpiLabel"/>
+                    </LinearLayout>
+
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical"
+                        android:background="@drawable/bg_kpi_tile" android:padding="10dp"
+                        android:gravity="center" android:layout_marginEnd="6dp">
+                        <TextView android:id="@+id/tvInRepair"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="2" style="@style/Text.KpiValue" android:textSize="20sp"
+                            android:textColor="@color/accent_warn"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="IN REPAIR" style="@style/Text.KpiLabel"/>
+                    </LinearLayout>
+
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical"
+                        android:background="@drawable/bg_kpi_tile" android:padding="10dp"
+                        android:gravity="center">
+                        <TextView android:id="@+id/tvFaulty"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="2" style="@style/Text.KpiValue" android:textSize="20sp"
+                            android:textColor="@color/accent_danger"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="FAULTY" style="@style/Text.KpiLabel"/>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Section label -->
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="ACTIONS" style="@style/Text.Mono"
+                    android:paddingHorizontal="14dp" android:paddingVertical="8dp"
+                    android:background="@color/bg_surface2"/>
+
+                <View android:layout_width="match_parent" android:layout_height="8dp"/>
+
+                <!-- Action: Allocate -->
+                <LinearLayout android:id="@+id/cardAllocate"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:gravity="center_vertical"
+                    style="@style/Card.Action.Purple"
+                    android:layout_marginHorizontal="14dp" android:layout_marginBottom="10dp">
+                    <LinearLayout android:layout_width="38dp" android:layout_height="38dp"
+                        android:background="@drawable/bg_card_action_purple"
+                        android:gravity="center" android:layout_marginEnd="12dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="+" android:textSize="20sp" android:textColor="@color/accent_purple"
+                            android:textStyle="bold"/>
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="@string/action_allocate_title"
+                            android:textSize="12sp" android:textStyle="bold" android:textColor="@color/text_primary"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="@string/action_allocate_desc"
+                            android:textSize="10sp" android:textColor="@color/text_secondary" android:layout_marginTop="2dp"/>
+                    </LinearLayout>
+                    <TextView android:id="@+id/tvAllocateCount"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="44" android:textSize="11sp" android:fontFamily="@font/space_mono"
+                        android:textColor="@color/accent_purple" android:textStyle="bold"
+                        android:background="@drawable/bg_badge_purple"
+                        android:paddingHorizontal="10dp" android:paddingVertical="4dp"/>
+                </LinearLayout>
+
+                <!-- Action: Return from TL -->
+                <LinearLayout android:id="@+id/cardReturn"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:gravity="center_vertical"
+                    style="@style/Card.Action.Green"
+                    android:layout_marginHorizontal="14dp" android:layout_marginBottom="10dp">
+                    <LinearLayout android:layout_width="38dp" android:layout_height="38dp"
+                        android:background="@drawable/bg_card_action_green"
+                        android:gravity="center" android:layout_marginEnd="12dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="✓" android:textSize="16sp" android:textColor="@color/accent_green"/>
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="@string/action_return_tl_title"
+                            android:textSize="12sp" android:textStyle="bold" android:textColor="@color/text_primary"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="@string/action_return_tl_desc"
+                            android:textSize="10sp" android:textColor="@color/text_secondary" android:layout_marginTop="2dp"/>
+                    </LinearLayout>
+                    <TextView android:id="@+id/tvReturnCount"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="38" android:textSize="11sp" android:fontFamily="@font/space_mono"
+                        android:textColor="@color/accent_green" android:textStyle="bold"
+                        android:background="@drawable/bg_badge_returned"
+                        android:paddingHorizontal="10dp" android:paddingVertical="4dp"/>
+                </LinearLayout>
+
+                <!-- Action: Inventory -->
+                <LinearLayout android:id="@+id/cardInventory"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:gravity="center_vertical"
+                    style="@style/Card.Action"
+                    android:layout_marginHorizontal="14dp" android:layout_marginBottom="10dp">
+                    <LinearLayout android:layout_width="38dp" android:layout_height="38dp"
+                        android:background="@drawable/bg_card_action_cyan"
+                        android:gravity="center" android:layout_marginEnd="12dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="⊞" android:textSize="16sp" android:textColor="@color/accent_cyan"/>
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="@string/action_inventory_title"
+                            android:textSize="12sp" android:textStyle="bold" android:textColor="@color/text_primary"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="@string/action_inventory_desc"
+                            android:textSize="10sp" android:textColor="@color/text_secondary" android:layout_marginTop="2dp"/>
+                    </LinearLayout>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="›" android:textSize="18sp" android:textColor="@color/text_tertiary"/>
+                </LinearLayout>
+
+                <!-- Action: Alerts -->
+                <LinearLayout android:id="@+id/cardAlerts"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:gravity="center_vertical"
+                    style="@style/Card.Action"
+                    android:layout_marginHorizontal="14dp" android:layout_marginBottom="10dp">
+                    <LinearLayout android:layout_width="38dp" android:layout_height="38dp"
+                        android:background="@drawable/bg_alert_banner"
+                        android:gravity="center" android:layout_marginEnd="12dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="🔔" android:textSize="16sp"/>
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="@string/action_alerts_title"
+                            android:textSize="12sp" android:textStyle="bold" android:textColor="@color/text_primary"/>
+                        <TextView android:id="@+id/tvAlertDesc"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="3 critical · 2 warnings"
+                            android:textSize="10sp" android:textColor="@color/text_secondary" android:layout_marginTop="2dp"/>
+                    </LinearLayout>
+                    <TextView android:id="@+id/tvAlertCount"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="5" android:textSize="11sp" android:fontFamily="@font/space_mono"
+                        android:textColor="@color/accent_danger" android:textStyle="bold"
+                        android:background="@drawable/bg_badge_missing"
+                        android:paddingHorizontal="10dp" android:paddingVertical="4dp"/>
+                </LinearLayout>
+
+                <!-- Sync button -->
+                <Button android:id="@+id/btnSync"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="SYNC OFFLINE QUEUE"
+                    android:textSize="11sp" android:fontFamily="@font/space_mono"
+                    android:textColor="@color/accent_cyan"
+                    android:background="@drawable/bg_card_action_cyan"
+                    android:layout_marginHorizontal="14dp"
+                    android:layout_marginBottom="20dp"
+                    android:padding="12dp"
+                    android:visibility="gone"/>
+
+                <View android:layout_width="match_parent" android:layout_height="80dp"/>
+
+            </LinearLayout>
+        </ScrollView>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+    <!-- Bottom Nav -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="56dp"
+        android:layout_gravity="bottom" android:orientation="horizontal"
+        android:background="@drawable/bg_nav_bar">
+        <!-- Border top -->
+        <include layout="@layout/layout_bottom_nav_infra"/>
+    </LinearLayout>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/loginFragment">
+
+    <!-- ── LOGIN ──────────────────────────────────────────────────── -->
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.hht.mgmt.ui.login.LoginFragment"
+        android:label="Login"
+        tools:layout="@layout/fragment_login">
+        <action android:id="@+id/action_login_to_infra_home"
+            app:destination="@id/infraHomeFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true"/>
+        <action android:id="@+id/action_login_to_tl_home"
+            app:destination="@id/tlHomeFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true"/>
+    </fragment>
+
+    <!-- ── INFRA MANAGER HOME ─────────────────────────────────────── -->
+    <fragment
+        android:id="@+id/infraHomeFragment"
+        android:name="com.hht.mgmt.ui.home.InfraHomeFragment"
+        android:label="Infra Home"
+        tools:layout="@layout/fragment_infra_home">
+        <action android:id="@+id/action_infra_home_to_allocation"
+            app:destination="@id/allocationFragment"/>
+        <action android:id="@+id/action_infra_home_to_tl_return"
+            app:destination="@id/tlReturnFragment"/>
+        <action android:id="@+id/action_infra_home_to_status"
+            app:destination="@id/statusFragment"/>
+        <action android:id="@+id/action_infra_home_to_alerts"
+            app:destination="@id/alertsFragment"/>
+        <action android:id="@+id/action_infra_home_to_dashboard"
+            app:destination="@id/infraDashboardFragment"/>
+        <action android:id="@+id/action_logout_infra"
+            app:destination="@id/loginFragment"
+            app:popUpTo="@id/infraHomeFragment"
+            app:popUpToInclusive="true"/>
+    </fragment>
+
+    <!-- ── ALLOCATION (Infra → TL) ──────────────────────────────── -->
+    <fragment
+        android:id="@+id/allocationFragment"
+        android:name="com.hht.mgmt.ui.issue.AllocationFragment"
+        android:label="Allocate HHT"
+        tools:layout="@layout/fragment_allocation">
+        <action android:id="@+id/action_allocation_to_alloc_confirm"
+            app:destination="@id/allocConfirmFragment">
+            <argument android:name="doc_no"   app:argType="string" android:defaultValue=""/>
+            <argument android:name="tl_name"  app:argType="string" android:defaultValue=""/>
+            <argument android:name="section"  app:argType="string" android:defaultValue=""/>
+            <argument android:name="shift"    app:argType="string" android:defaultValue="MO"/>
+            <argument android:name="qty"      app:argType="integer" android:defaultValue="0"/>
+            <argument android:name="time"     app:argType="string" android:defaultValue=""/>
+        </action>
+    </fragment>
+
+    <!-- ── ALLOCATION CONFIRM ────────────────────────────────────── -->
+    <fragment
+        android:id="@+id/allocConfirmFragment"
+        android:name="com.hht.mgmt.ui.issue.AllocConfirmFragment"
+        android:label="Allocation Confirmed"
+        tools:layout="@layout/fragment_alloc_confirm">
+        <action android:id="@+id/action_alloc_confirm_to_infra_home"
+            app:destination="@id/infraHomeFragment"
+            app:popUpTo="@id/infraHomeFragment"
+            app:popUpToInclusive="false"/>
+        <argument android:name="doc_no"   app:argType="string" android:defaultValue=""/>
+        <argument android:name="tl_name"  app:argType="string" android:defaultValue=""/>
+        <argument android:name="section"  app:argType="string" android:defaultValue=""/>
+        <argument android:name="shift"    app:argType="string" android:defaultValue="MO"/>
+        <argument android:name="qty"      app:argType="integer" android:defaultValue="0"/>
+        <argument android:name="time"     app:argType="string" android:defaultValue=""/>
+    </fragment>
+
+    <!-- ── TL RETURN (Infra receives from TL) ───────────────────── -->
+    <fragment
+        android:id="@+id/tlReturnFragment"
+        android:name="com.hht.mgmt.ui.returnhht.TlReturnFragment"
+        android:label="Return from TL"
+        tools:layout="@layout/fragment_tl_return">
+        <action android:id="@+id/action_tl_return_to_return_confirm"
+            app:destination="@id/returnConfirmFragment">
+            <argument android:name="doc_no"      app:argType="string" android:defaultValue=""/>
+            <argument android:name="device_no"   app:argType="string" android:defaultValue=""/>
+            <argument android:name="tl_name"     app:argType="string" android:defaultValue=""/>
+            <argument android:name="condition"   app:argType="string" android:defaultValue="OK"/>
+            <argument android:name="return_time" app:argType="string" android:defaultValue=""/>
+            <argument android:name="section"     app:argType="string" android:defaultValue=""/>
+        </action>
+        <action android:id="@+id/action_tl_return_to_bulk_overview"
+            app:destination="@id/bulkReturnOverviewFragment"/>
+    </fragment>
+
+    <!-- ── BULK RETURN OVERVIEW ──────────────────────────────────── -->
+    <fragment
+        android:id="@+id/bulkReturnOverviewFragment"
+        android:name="com.hht.mgmt.ui.returnhht.BulkReturnOverviewFragment"
+        android:label="Return Overview"
+        tools:layout="@layout/fragment_bulk_return_overview">
+        <action android:id="@+id/action_bulk_overview_to_tl_return"
+            app:destination="@id/tlReturnFragment"
+            app:popUpTo="@id/tlReturnFragment"
+            app:popUpToInclusive="true"/>
+    </fragment>
+
+    <!-- ── RETURN CONFIRM (shared by Infra + TL) ────────────────── -->
+    <fragment
+        android:id="@+id/returnConfirmFragment"
+        android:name="com.hht.mgmt.ui.returnhht.ReturnConfirmFragment"
+        android:label="Return Confirmed"
+        tools:layout="@layout/fragment_return_confirm">
+        <action android:id="@+id/action_return_confirm_to_infra_home"
+            app:destination="@id/infraHomeFragment"
+            app:popUpTo="@id/infraHomeFragment"
+            app:popUpToInclusive="false"/>
+        <action android:id="@+id/action_return_confirm_to_tl_home"
+            app:destination="@id/tlHomeFragment"
+            app:popUpTo="@id/tlHomeFragment"
+            app:popUpToInclusive="false"/>
+        <action android:id="@+id/action_return_confirm_to_bulk_overview"
+            app:destination="@id/bulkReturnOverviewFragment"
+            app:popUpTo="@id/bulkReturnOverviewFragment"
+            app:popUpToInclusive="true"/>
+        <argument android:name="doc_no"      app:argType="string" android:defaultValue=""/>
+        <argument android:name="device_no"   app:argType="string" android:defaultValue=""/>
+        <argument android:name="tl_name"     app:argType="string" android:defaultValue=""/>
+        <argument android:name="emp_name"    app:argType="string" android:defaultValue=""/>
+        <argument android:name="condition"   app:argType="string" android:defaultValue="OK"/>
+        <argument android:name="return_time" app:argType="string" android:defaultValue=""/>
+        <argument android:name="section"     app:argType="string" android:defaultValue=""/>
+    </fragment>
+
+    <!-- ── INFRA DASHBOARD ───────────────────────────────────────── -->
+    <fragment
+        android:id="@+id/infraDashboardFragment"
+        android:name="com.hht.mgmt.ui.dashboard.InfraDashboardFragment"
+        android:label="Supervisor Dashboard"
+        tools:layout="@layout/fragment_infra_dashboard">
+        <action android:id="@+id/action_dash_to_status"
+            app:destination="@id/statusFragment"/>
+    </fragment>
+
+    <!-- ── CURRENT STATUS ────────────────────────────────────────── -->
+    <fragment
+        android:id="@+id/statusFragment"
+        android:name="com.hht.mgmt.ui.status.StatusFragment"
+        android:label="Current Status"
+        tools:layout="@layout/fragment_status"/>
+
+    <!-- ── TEAM LEAD HOME ─────────────────────────────────────────── -->
+    <fragment
+        android:id="@+id/tlHomeFragment"
+        android:name="com.hht.mgmt.ui.home.TlHomeFragment"
+        android:label="TL Home"
+        tools:layout="@layout/fragment_tl_home">
+        <action android:id="@+id/action_tl_home_to_issue"
+            app:destination="@id/issueFragment"/>
+        <action android:id="@+id/action_tl_home_to_return"
+            app:destination="@id/tlEmpReturnFragment"/>
+        <action android:id="@+id/action_tl_home_to_status"
+            app:destination="@id/statusFragment"/>
+        <action android:id="@+id/action_tl_home_to_alerts"
+            app:destination="@id/alertsFragment"/>
+        <action android:id="@+id/action_tl_home_to_dashboard"
+            app:destination="@id/infraDashboardFragment"/>
+        <action android:id="@+id/action_logout_tl"
+            app:destination="@id/loginFragment"
+            app:popUpTo="@id/tlHomeFragment"
+            app:popUpToInclusive="true"/>
+    </fragment>
+
+    <!-- ── ISSUE HHT (TL → Employee) ────────────────────────────── -->
+    <fragment
+        android:id="@+id/issueFragment"
+        android:name="com.hht.mgmt.ui.issue.IssueFragment"
+        android:label="Issue HHT"
+        tools:layout="@layout/fragment_issue">
+        <action android:id="@+id/action_issue_to_issue_confirm"
+            app:destination="@id/issueConfirmFragment">
+            <argument android:name="doc_no"     app:argType="string" android:defaultValue=""/>
+            <argument android:name="device_no"  app:argType="string" android:defaultValue=""/>
+            <argument android:name="emp_code"   app:argType="string" android:defaultValue=""/>
+            <argument android:name="emp_name"   app:argType="string" android:defaultValue=""/>
+            <argument android:name="issue_time" app:argType="string" android:defaultValue=""/>
+            <argument android:name="section"    app:argType="string" android:defaultValue=""/>
+        </action>
+    </fragment>
+
+    <!-- ── ISSUE CONFIRM ─────────────────────────────────────────── -->
+    <fragment
+        android:id="@+id/issueConfirmFragment"
+        android:name="com.hht.mgmt.ui.issue.IssueConfirmFragment"
+        android:label="Issue Confirmed"
+        tools:layout="@layout/fragment_issue_confirm">
+        <action android:id="@+id/action_issue_confirm_to_tl_home"
+            app:destination="@id/tlHomeFragment"
+            app:popUpTo="@id/tlHomeFragment"
+            app:popUpToInclusive="false"/>
+        <argument android:name="doc_no"     app:argType="string" android:defaultValue=""/>
+        <argument android:name="device_no"  app:argType="string" android:defaultValue=""/>
+        <argument android:name="emp_code"   app:argType="string" android:defaultValue=""/>
+        <argument android:name="emp_name"   app:argType="string" android:defaultValue=""/>
+        <argument android:name="issue_time" app:argType="string" android:defaultValue=""/>
+        <argument android:name="section"    app:argType="string" android:defaultValue=""/>
+    </fragment>
+
+    <!-- ── TL EMPLOYEE RETURN ────────────────────────────────────── -->
+    <fragment
+        android:id="@+id/tlEmpReturnFragment"
+        android:name="com.hht.mgmt.ui.returnhht.TlEmpReturnFragment"
+        android:label="Return HHT"
+        tools:layout="@layout/fragment_tl_emp_return">
+        <action android:id="@+id/action_emp_return_to_return_confirm"
+            app:destination="@id/returnConfirmFragment">
+            <argument android:name="doc_no"      app:argType="string" android:defaultValue=""/>
+            <argument android:name="device_no"   app:argType="string" android:defaultValue=""/>
+            <argument android:name="emp_name"    app:argType="string" android:defaultValue=""/>
+            <argument android:name="condition"   app:argType="string" android:defaultValue="OK"/>
+            <argument android:name="return_time" app:argType="string" android:defaultValue=""/>
+            <argument android:name="section"     app:argType="string" android:defaultValue=""/>
+        </action>
+    </fragment>
+
+    <!-- ── ALERTS ────────────────────────────────────────────────── -->
+    <fragment
+        android:id="@+id/alertsFragment"
+        android:name="com.hht.mgmt.ui.alerts.AlertsFragment"
+        android:label="Alerts"
+        tools:layout="@layout/fragment_alerts"/>
+
+</navigation>

@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/bg_primary">
+
+    <!-- Nav bar -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:padding="14dp" android:paddingTop="40dp"
+        android:background="@drawable/bg_topbar">
+        <ImageView android:id="@+id/btnBack" android:layout_width="28dp" android:layout_height="28dp"
+            android:src="@drawable/ic_back" android:background="@drawable/bg_kpi_tile"
+            android:padding="4dp" android:layout_marginEnd="10dp" android:clickable="true" android:focusable="true"/>
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="Allocate HHT to TL"
+            android:textSize="14sp" android:textStyle="bold" android:textColor="@color/text_primary"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="INFRA" android:textSize="9sp" android:fontFamily="@font/space_mono"
+            android:textColor="@color/accent_purple" android:background="@drawable/bg_badge_purple"
+            android:paddingHorizontal="10dp" android:paddingVertical="4dp"/>
+    </LinearLayout>
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="14dp">
+
+            <!-- Section -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="SELECT SECTION" style="@style/Text.Label.Purple" android:layout_marginBottom="6dp"/>
+            <Spinner android:id="@+id/spinnerSection"
+                android:layout_width="match_parent" android:layout_height="48dp"
+                android:background="@drawable/bg_input_active" android:padding="12dp"
+                android:layout_marginBottom="14dp"/>
+
+            <!-- TL Info card -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="TEAM LEAD" style="@style/Text.Label.Purple" android:layout_marginBottom="6dp"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:background="@drawable/bg_card_action_purple"
+                android:padding="12dp" android:layout_marginBottom="14dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="8dp">
+                    <TextView android:id="@+id/tvTlAvatar"
+                        android:layout_width="38dp" android:layout_height="38dp"
+                        android:gravity="center" android:textSize="11sp" android:fontFamily="@font/space_mono"
+                        android:textColor="@color/accent_purple" android:textStyle="bold"
+                        android:background="@drawable/bg_badge_purple" android:layout_marginEnd="10dp"
+                        android:text="RK"/>
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:id="@+id/tvTlName"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Rajesh Kumar" android:textSize="13sp"
+                            android:textStyle="bold" android:textColor="@color/text_primary"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="MSA Section" android:textSize="10sp" android:textColor="@color/text_secondary"/>
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Shift -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="SELECT SHIFT" style="@style/Text.Label.Purple" android:layout_marginBottom="6dp"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:layout_marginBottom="14dp">
+                <Button android:id="@+id/btnMo" android:layout_width="0dp" android:layout_height="40dp"
+                    android:layout_weight="1" android:text="MO" android:tag="MO"
+                    style="@style/Btn.Shift" android:layout_marginEnd="7dp"/>
+                <Button android:id="@+id/btnAf" android:layout_width="0dp" android:layout_height="40dp"
+                    android:layout_weight="1" android:text="AF" android:tag="AF"
+                    style="@style/Btn.Shift" android:layout_marginEnd="7dp"/>
+                <Button android:id="@+id/btnNt" android:layout_width="0dp" android:layout_height="40dp"
+                    android:layout_weight="1" android:text="NT" android:tag="NT"
+                    style="@style/Btn.Shift"/>
+            </LinearLayout>
+
+            <!-- Quantity -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="NO. OF HHTs TO ALLOCATE" style="@style/Text.Label.Purple" android:layout_marginBottom="6dp"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:background="@drawable/bg_card_dark"
+                android:padding="12dp" android:gravity="center_vertical" android:layout_marginBottom="14dp">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:id="@+id/tvAvailableCount"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Available: 44" android:textSize="9sp" android:textColor="@color/text_secondary"
+                        android:layout_marginBottom="2dp"/>
+                    <TextView android:id="@+id/tvQty"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="1" android:fontFamily="@font/space_mono"
+                        android:textSize="28sp" android:textStyle="bold" android:textColor="@color/text_primary"/>
+                </LinearLayout>
+                <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal">
+                    <Button android:id="@+id/btnMinus"
+                        android:layout_width="36dp" android:layout_height="36dp"
+                        android:text="−" android:textSize="18sp" android:textStyle="bold"
+                        android:textColor="@color/accent_purple"
+                        android:background="@drawable/bg_card_action_purple"
+                        android:layout_marginEnd="8dp" android:padding="0dp"/>
+                    <Button android:id="@+id/btnPlus"
+                        android:layout_width="36dp" android:layout_height="36dp"
+                        android:text="+" android:textSize="18sp" android:textStyle="bold"
+                        android:textColor="@color/accent_purple"
+                        android:background="@drawable/bg_card_action_purple"
+                        android:padding="0dp"/>
+                </LinearLayout>
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Progress -->
+    <ProgressBar android:id="@+id/progressBar"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_gravity="center" android:visibility="gone"
+        android:indeterminateTint="@color/accent_purple"/>
+
+    <!-- Confirm button -->
+    <Button android:id="@+id/btnConfirmAlloc"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="@string/btn_confirm_alloc"
+        style="@style/Btn.Primary.Purple"
+        android:margin="14dp"/>
+
+</LinearLayout>

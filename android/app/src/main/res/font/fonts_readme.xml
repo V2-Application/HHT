@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Font declarations.
+    Download these font files and place them in res/font/:
+      - dm_sans.ttf        (DM Sans Regular 400)  → fonts.google.com/specimen/DM+Sans
+      - dm_sans_bold.ttf   (DM Sans Bold 700)
+      - space_mono.ttf     (Space Mono Regular)   → fonts.google.com/specimen/Space+Mono
+      - space_mono_bold.ttf(Space Mono Bold)
+
+    OR add to build.gradle under android.defaultConfig:
+        vectorDrawables.useSupportLibrary = true
+    and use downloadable fonts via Google Fonts provider.
+-->
+<font-family xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+</font-family>

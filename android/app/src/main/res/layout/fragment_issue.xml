@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/bg_primary">
+    <!-- Nav -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:padding="14dp" android:paddingTop="40dp" android:background="@drawable/bg_topbar">
+        <ImageView android:id="@+id/btnBack" android:layout_width="28dp" android:layout_height="28dp"
+            android:src="@drawable/ic_back" android:background="@drawable/bg_kpi_tile"
+            android:padding="4dp" android:layout_marginEnd="10dp" android:clickable="true" android:focusable="true"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Issue HHT Device" android:textSize="14sp" android:textStyle="bold" android:textColor="@color/text_primary"/>
+    </LinearLayout>
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="14dp">
+            <!-- Section -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="SECTION" style="@style/Text.Label" android:layout_marginBottom="6dp"/>
+            <EditText android:id="@+id/tvSection"
+                android:layout_width="match_parent" android:layout_height="48dp"
+                android:background="@drawable/bg_input_active" android:padding="12dp"
+                android:textColor="@color/text_primary" android:textSize="13sp" android:textStyle="bold"
+                android:editable="false" android:focusable="false" android:layout_marginBottom="14dp"/>
+            <!-- Shift -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="SHIFT" style="@style/Text.Label" android:layout_marginBottom="6dp"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:layout_marginBottom="14dp">
+                <Button android:id="@+id/btnMo" android:layout_width="0dp" android:layout_height="40dp"
+                    android:layout_weight="1" android:text="MO" android:tag="MO" style="@style/Btn.Shift" android:layout_marginEnd="7dp"/>
+                <Button android:id="@+id/btnAf" android:layout_width="0dp" android:layout_height="40dp"
+                    android:layout_weight="1" android:text="AF" android:tag="AF" style="@style/Btn.Shift" android:layout_marginEnd="7dp"/>
+                <Button android:id="@+id/btnNt" android:layout_width="0dp" android:layout_height="40dp"
+                    android:layout_weight="1" android:text="NT" android:tag="NT" style="@style/Btn.Shift"/>
+            </LinearLayout>
+            <!-- Employee -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="EMPLOYEE" style="@style/Text.Label" android:layout_marginBottom="6dp"/>
+            <Spinner android:id="@+id/spinnerEmployee"
+                android:layout_width="match_parent" android:layout_height="48dp"
+                android:background="@drawable/bg_input_field" android:padding="12dp"
+                android:layout_marginBottom="14dp"/>
+            <!-- HHT Device -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="HHT DEVICE" style="@style/Text.Label" android:layout_marginBottom="6dp"/>
+            <Button android:id="@+id/btnScan"
+                android:layout_width="match_parent" android:layout_height="48dp"
+                android:text="@string/btn_scan_barcode"
+                android:drawableStart="@drawable/ic_scan" android:drawablePadding="8dp"
+                style="@style/Btn.Scan" android:layout_marginBottom="8dp"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="48dp"
+                android:orientation="horizontal" android:background="@drawable/bg_input_active"
+                android:gravity="center_vertical" android:paddingHorizontal="12dp" android:layout_marginBottom="14dp">
+                <EditText android:id="@+id/etDeviceNo"
+                    android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+                    android:background="@null" android:textColor="@color/text_primary" android:textSize="13sp"
+                    android:textStyle="bold" android:hint="HHT-XXXX" android:textColorHint="@color/text_tertiary"
+                    android:inputType="text" android:singleLine="true" android:textCursorDrawable="@null"/>
+                <TextView android:id="@+id/tvDeviceAvailBadge"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="● Available" android:textSize="10sp"
+                    android:textColor="@color/accent_green" android:visibility="gone"/>
+            </LinearLayout>
+            <!-- Date -->
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="DATE" style="@style/Text.Label" android:layout_marginBottom="6dp"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="48dp"
+                android:orientation="horizontal" android:background="@drawable/bg_input_field"
+                android:gravity="center_vertical" android:paddingHorizontal="12dp">
+                <TextView android:id="@+id/tvDate"
+                    android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                    android:text="08 April 2026" android:textSize="13sp" android:textColor="@color/text_primary"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="📅" android:textSize="16sp"/>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+    <ProgressBar android:id="@+id/progressBar" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_gravity="center" android:visibility="gone" android:indeterminateTint="@color/accent_cyan"/>
+    <Button android:id="@+id/btnConfirmIssue"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="@string/btn_confirm_issue" style="@style/Btn.Primary" android:margin="14dp"/>
+</LinearLayout>
